@@ -1,22 +1,22 @@
 /* Piece by Piece: bright, colorful, lots of pink, no purple. */
 :root {
-  --pink: #ff3d8b;
-  --pink-deep: #e0186f;
+  --pink: #ff4f97;
+  --pink-deep: #e2287a;
   --surface: #fff;
   --pink-soft: color-mix(in srgb, var(--pink) 14%, var(--surface));
   --pink-pale: color-mix(in srgb, var(--pink) 5%, var(--surface));
-  --orange: #ff7a1a;
-  --yellow: #ffc400;
-  --green: #22c55e;
-  --sky: #2f9bff;
-  --teal: #12b5a5;
-  --red: #ff4d6d;
+  --orange: #ff8a3d;
+  --yellow: #ffcb2e;
+  --green: #3ccf74;
+  --sky: #4aa9ff;
+  --teal: #2cc2b3;
+  --red: #ff6680;
   --ink: #3a1f2b;
   --muted: #8a6273;
   --line: color-mix(in srgb, var(--pink) 22%, var(--surface));
   --card: var(--surface);
   --focus: color-mix(in srgb, var(--pink) 25%, var(--surface));
-  --header-bg: linear-gradient(100deg, var(--pink) 0%, color-mix(in srgb, var(--pink) 70%, var(--surface)) 35%, var(--orange) 75%, #ffb000 100%);
+  --header-bg: linear-gradient(100deg, color-mix(in srgb, var(--pink) 90%, #fff) 0%, color-mix(in srgb, var(--pink) 68%, #fff) 35%, color-mix(in srgb, var(--orange) 85%, #fff) 75%, #ffc84d 100%);
   --header-ink: #fff;
   --header-chip: #fff;
   --header-chip-ink: var(--pink-deep);
@@ -24,13 +24,13 @@
   --rainbow: linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--green), var(--teal), var(--sky));
   --display: linear-gradient(90deg, var(--pink-deep), var(--pink) 45%, var(--orange));
   --page-bg:
-    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--pink) 20%, var(--surface)) 0 160px, transparent 161px),
-    radial-gradient(circle at 92% 30%, #fff0b8 0 120px, transparent 121px),
-    radial-gradient(circle at 15% 78%, #d4f5ff 0 140px, transparent 141px),
-    radial-gradient(circle at 88% 88%, #ffe0cc 0 150px, transparent 151px),
+    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--pink) 15%, var(--surface)) 0 160px, transparent 161px),
+    radial-gradient(circle at 92% 30%, #fff4cc 0 120px, transparent 121px),
+    radial-gradient(circle at 15% 78%, #e0f8ff 0 140px, transparent 141px),
+    radial-gradient(circle at 88% 88%, #ffe9dc 0 150px, transparent 151px),
     color-mix(in srgb, var(--pink) 4%, var(--surface));
   --radius: 22px;
-  --shadow: 0 10px 30px -14px rgba(224, 24, 111, .35);
+  --shadow: 0 10px 28px -16px rgba(224, 24, 111, .28);
   --font-body: 'Poppins', system-ui, sans-serif;
   --font-head: 'Poppins', system-ui, sans-serif;
   --head-weight: 800;
@@ -348,83 +348,6 @@ html[data-accent="green"] { --pink: #1fae5b; --pink-deep: #14803f; }
 html[data-accent="teal"] { --pink: #0fa3a3; --pink-deep: #0b7a7a; }
 html[data-accent="gray"] { --pink: #4b5563; --pink-deep: #1f2937; }
 
-/* ---------- make it yours: looks ---------- */
-/* Soft pastel: the same rainbow, gentler. */
-html[data-theme="soft"] {
-  --orange: #ffa36b; --yellow: #ffd45e; --green: #5fcf8f; --sky: #72b4ff; --teal: #5cc9be; --red: #ff8597;
-  --header-bg: linear-gradient(100deg, color-mix(in srgb, var(--pink) 55%, #fff), color-mix(in srgb, var(--orange) 45%, #fff) 80%, #ffe2a8);
-  --header-ink: color-mix(in srgb, var(--pink-deep) 70%, #3a1f2b);
-  --header-chip: #fff;
-  --header-track: rgba(255, 255, 255, .6);
-  --shadow: 0 8px 24px -16px rgba(120, 60, 80, .35);
-  --page-bg:
-    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--pink) 10%, #fff) 0 160px, transparent 161px),
-    radial-gradient(circle at 92% 30%, #fff7dc 0 120px, transparent 121px),
-    radial-gradient(circle at 15% 78%, #eaf8ff 0 140px, transparent 141px),
-    color-mix(in srgb, var(--pink) 2%, #fff);
-}
-html[data-theme="soft"] .card { border-top-width: 6px; }
-html[data-theme="soft"] .band-pink, html[data-theme="soft"] .band-orange, html[data-theme="soft"] .band-sky, html[data-theme="soft"] .band-green, html[data-theme="soft"] .band-red { --band: color-mix(in srgb, var(--band-c, var(--pink)) 55%, #fff); }
-html[data-theme="soft"] .band-pink { --band-c: var(--pink); } html[data-theme="soft"] .band-orange { --band-c: var(--orange); }
-html[data-theme="soft"] .band-sky { --band-c: var(--sky); } html[data-theme="soft"] .band-green { --band-c: var(--green); } html[data-theme="soft"] .band-red { --band-c: var(--red); }
-html[data-theme="soft"] .band-rainbow::before { opacity: .55; }
-
-/* Calm & minimal: white and gray, one accent color. */
-html[data-theme="minimal"] {
-  --ink: #26232a; --muted: #6f6a72;
-  --line: #e6e3e7; --pink-soft: color-mix(in srgb, var(--pink) 10%, #fff); --pink-pale: #f7f6f8;
-  --header-bg: #fff; --header-ink: #26232a; --header-chip: var(--pink); --header-chip-ink: #fff; --header-track: #ecebee;
-  --rainbow: var(--pink);
-  --display: linear-gradient(90deg, var(--ink), var(--ink));
-  --page-bg: #f6f5f7;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 0 0 1px #ebe9ec;
-}
-html[data-theme="minimal"] .top { border-bottom: 1px solid var(--line); box-shadow: none; }
-html[data-theme="minimal"] .logo { background: var(--pink); color: #fff; }
-html[data-theme="minimal"] .card { border-top: 0; border-radius: 16px; }
-html[data-theme="minimal"] .band-rainbow::before { display: none; }
-html[data-theme="minimal"] .label { background: var(--pink-soft); color: var(--pink-deep); }
-html[data-theme="minimal"] .btn { background: var(--pink); box-shadow: none; }
-html[data-theme="minimal"] .btn.ghost { background: #fff; }
-html[data-theme="minimal"] .bar span, html[data-theme="minimal"] .wk-bar { background: var(--pink); }
-html[data-theme="minimal"] .stat { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--c); }
-html[data-theme="minimal"] .task, html[data-theme="minimal"] .assess, html[data-theme="minimal"] .today-classes li, html[data-theme="minimal"] .late-item { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--c); }
-html[data-theme="minimal"] .task.exam { box-shadow: none; }
-html[data-theme="minimal"] .block { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--c); }
-html[data-theme="minimal"] .block.meeting { background: repeating-linear-gradient(135deg, #fff 0 8px, #f6f5f7 8px 16px); }
-html[data-theme="minimal"] .weeks { background: #fff; }
-html[data-theme="minimal"] .line, html[data-theme="minimal"] .sd, html[data-theme="minimal"] .add { background: #f7f6f8; }
-
-/* Dark */
-html[data-theme="dark"] {
-  --surface: #241d21; --ink: #f6eaef; --muted: #bca6b0;
-  --line: color-mix(in srgb, var(--pink) 22%, #3a2f35);
-  --page-bg: radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--pink) 14%, #181316) 0 180px, transparent 181px), radial-gradient(circle at 90% 85%, #2a1d16 0 160px, transparent 161px), #181316;
-  --header-bg: linear-gradient(100deg, color-mix(in srgb, var(--pink) 70%, #000), color-mix(in srgb, var(--orange) 55%, #000));
-  --header-chip: #fff; --header-track: rgba(255, 255, 255, .25);
-  --shadow: 0 10px 30px -14px rgba(0, 0, 0, .7);
-  color-scheme: dark;
-}
-html[data-theme="dark"] .weeks { background: rgba(24, 19, 22, .85); }
-html[data-theme="dark"] .display { background: linear-gradient(90deg, color-mix(in srgb, var(--pink) 60%, #fff), color-mix(in srgb, var(--orange) 60%, #fff)); -webkit-background-clip: text; background-clip: text; }
-html[data-theme="dark"] a { color: color-mix(in srgb, var(--pink) 60%, #fff); }
-html[data-theme="dark"] .btn, html[data-theme="dark"] .main-nav a { color: #fff; }
-html[data-theme="dark"] .main-nav a.on, html[data-theme="dark"] .chip-btn { color: var(--pink-deep); }
-html[data-theme="dark"] .pano-scroll { background: #1e181b; }
-html[data-theme="dark"] .ring { color: var(--ink); }
-html[data-theme="dark"] .ring circle:first-child { stroke: #3a2f35; }
-html[data-theme="dark"] .tag, html[data-theme="dark"] .today-classes .tc-time, html[data-theme="dark"] .cs-head .count { filter: brightness(1.35); }
-html[data-theme="dark"] .countdown { background: #1a1417; }
-
-/* covered puzzle pieces follow the look */
-html[data-theme="minimal"] .pc-bg { fill: #efedf0; }
-html[data-theme="minimal"] .pc-tile { fill: #f7f6f8; stroke: #e2dfe4; }
-html[data-theme="minimal"] .pc-heart { fill: color-mix(in srgb, var(--pink) 35%, #fff); }
-html[data-theme="minimal"] .pc-label { fill: var(--muted); }
-html[data-theme="dark"] .pc-bg { fill: #2c2328; }
-html[data-theme="dark"] .pc-tile { fill: #30262b; stroke: #463940; }
-html[data-theme="dark"] .pc-heart { fill: color-mix(in srgb, var(--pink) 45%, #30262b); }
-html[data-theme="dark"] .pc-label { fill: var(--muted); }
 html[data-accent]:not([data-accent="pink"]) .pc-heart { fill: color-mix(in srgb, var(--pink) 35%, var(--surface)); }
 html[data-accent]:not([data-accent="pink"]) .pc-tile { stroke: color-mix(in srgb, var(--pink) 25%, var(--surface)); }
 
@@ -432,13 +355,6 @@ html[data-accent]:not([data-accent="pink"]) .pc-tile { stroke: color-mix(in srgb
 .style-page { padding-top: 0; }
 #styleSection { scroll-margin-top: 90px; }
 .style-page h3 { margin: 16px 0 8px; font-family: var(--font-body); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-.theme-choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.theme-opt { text-align: left; border: 2px solid var(--line); border-radius: 16px; padding: 10px; background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
-.theme-opt.on { border-color: var(--pink); box-shadow: 0 0 0 3px var(--focus); }
-.theme-opt b { font-size: .95rem; }
-.theme-opt small { color: var(--muted); font-size: .78rem; line-height: 1.3; }
-.theme-swatch { display: flex; height: 34px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .08); }
-.theme-swatch i { flex: 1; }
 .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
 .swatch { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; cursor: pointer; font-size: .78rem; color: var(--muted); }
 .swatch i { width: 38px; height: 38px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px transparent; display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 800; }
@@ -454,7 +370,6 @@ html[data-accent]:not([data-accent="pink"]) .pc-tile { stroke: color-mix(in srgb
   .grid-3 > :first-child { grid-column: 1 / -1; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .sched-days { grid-template-columns: repeat(2, 1fr); }
-  .theme-choices { grid-template-columns: repeat(2, 1fr); }
   .font-row { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 760px) {

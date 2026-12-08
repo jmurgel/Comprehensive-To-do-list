@@ -43,14 +43,8 @@
     { name: 'Justice for Fraud Victims class', short: 'JFVP', c: 'jfvp', color: '#d6246e', days: [2, 4], start: '17:05', end: '18:20' },
   ];
   const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const THEMES = [
-    { id: 'bright', name: 'Bright & colorful', desc: 'Lots of pink and a rainbow of color', sw: ['#ff3d8b', '#ff7a1a', '#ffc400', '#22c55e', '#2f9bff'] },
-    { id: 'soft', name: 'Soft pastel', desc: 'The same colors, but gentler', sw: ['#ffa3c7', '#ffc3a8', '#ffe39a', '#a8e6bf', '#a9d1ff'] },
-    { id: 'minimal', name: 'Calm & minimal', desc: 'White and gray with one accent color', sw: ['#ffffff', '#f6f5f7', '#e6e3e7', '#6f6a72', 'accent'] },
-    { id: 'dark', name: 'Dark', desc: 'Easy on the eyes at night', sw: ['#181316', '#241d21', '#3a2f35', '#f6eaef', 'accent'] },
-  ];
   const ACCENTS = [
-    { id: 'pink', name: 'Pink', c: '#ff3d8b' }, { id: 'coral', name: 'Coral', c: '#ff5a4e' }, { id: 'orange', name: 'Orange', c: '#f97316' },
+    { id: 'pink', name: 'Pink', c: '#ff4f97' }, { id: 'coral', name: 'Coral', c: '#ff5a4e' }, { id: 'orange', name: 'Orange', c: '#f97316' },
     { id: 'blue', name: 'Blue', c: '#2f86ff' }, { id: 'green', name: 'Green', c: '#1fae5b' }, { id: 'teal', name: 'Teal', c: '#0fa3a3' },
     { id: 'gray', name: 'Gray', c: '#4b5563' },
   ];
@@ -76,7 +70,7 @@
   const currentWeek = () => clampWeek(rawWeekOf(today()));
 
   // ---------- saved state ----------
-  let saved = { done: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [], font: 'clean', theme: 'bright', accent: 'pink' };
+  let saved = { done: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [], font: 'clean', accent: 'pink' };
   try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) saved = Object.assign(saved, s); } catch (e) { /* fresh start */ }
   const persist = () => localStorage.setItem(STORE, JSON.stringify(saved));
   if ((saved.dataVersion || 1) !== (DATA.version || 1)) {
@@ -551,11 +545,8 @@
   // ---------- font picker ----------
   function applyStyle() {
     const h = document.documentElement;
-    const font = saved.font || 'clean', theme = saved.theme || 'bright', accent = saved.accent || 'pink';
-    h.dataset.font = font; h.dataset.theme = theme; h.dataset.accent = accent;
-    const ac = (ACCENTS.find((a) => a.id === accent) || ACCENTS[0]).c;
-    $('themeChoices').innerHTML = THEMES.map((t) => `<button type="button" class="theme-opt ${t.id === theme ? 'on' : ''}" data-theme-pick="${t.id}" aria-pressed="${t.id === theme}">` +
-      `<span class="theme-swatch">${t.sw.map((c) => `<i style="background:${c === 'accent' ? ac : c}"></i>`).join('')}</span><b>${t.name}</b><small>${t.desc}</small></button>`).join('');
+    const font = saved.font || 'clean', accent = saved.accent || 'pink';
+    h.dataset.font = font; h.dataset.accent = accent;
     $('accentChoices').innerHTML = ACCENTS.map((a) => `<button type="button" class="swatch ${a.id === accent ? 'on' : ''}" data-accent-pick="${a.id}" style="--c:${a.c}" aria-pressed="${a.id === accent}"><i>${a.id === accent ? '✓' : ''}</i>${a.name}</button>`).join('');
     $('fontChoices').innerHTML = FONTS.map((f) => `<button type="button" class="font-opt f-${f.id} ${f.id === font ? 'on' : ''}" data-font="${f.id}" aria-pressed="${f.id === font}"><b>${f.name}</b><small>${f.sample}</small></button>`).join('');
   }
@@ -609,11 +600,10 @@
     if (sr) { const [gid, sid] = sr.dataset.stepRemove.split(':'); const g = findGoal(gid); if (g) { g.steps = g.steps.filter((s) => s.id !== sid); persist(); renderGoals(); } }
     const fo = t.closest('[data-font]');
     if (fo && fo.classList.contains('font-opt')) { saved.font = fo.dataset.font; persist(); applyStyle(); }
-    const th = t.closest('[data-theme-pick]'); if (th) { saved.theme = th.dataset.themePick; persist(); applyStyle(); }
     const ap = t.closest('[data-accent-pick]'); if (ap) { saved.accent = ap.dataset.accentPick; persist(); applyStyle(); }
   });
   $('btnStyle').addEventListener('click', () => $('styleSection').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  $('btnStyleReset').addEventListener('click', () => { saved.font = 'clean'; saved.theme = 'bright'; saved.accent = 'pink'; persist(); applyStyle(); toast('Back to the original look ✿'); });
+  $('btnStyleReset').addEventListener('click', () => { saved.font = 'clean'; saved.accent = 'pink'; persist(); applyStyle(); toast('Back to the original look ✿'); });
   $('rWent').addEventListener('input', (e) => { clearTimeout(reflTimer); $('rSaved').textContent = 'Saving…'; reflTimer = setTimeout(() => saveReflection({ went: e.target.value }), 400); });
   $('rBetter').addEventListener('input', (e) => { clearTimeout(reflTimer); $('rSaved').textContent = 'Saving…'; reflTimer = setTimeout(() => saveReflection({ better: e.target.value }), 400); });
   $('prevWeek').addEventListener('click', () => go('#week-' + clampWeek(ui.week - 1)));
