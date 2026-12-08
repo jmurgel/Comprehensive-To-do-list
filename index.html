@@ -3,41 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comprehensive To-do List</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: #f7f7f8;
-      color: #1f2328;
-    }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-    }
-    h1 { font-size: 2.5rem; margin-bottom: 0.75rem; }
-    p { font-size: 1.125rem; color: #57606a; }
-    footer {
-      text-align: center;
-      padding: 1.25rem;
-      border-top: 1px solid #d0d7de;
-      color: #57606a;
-    }
-  </style>
+  <title>Piece by Piece · A to-do list that paints your semester</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="home">
+  <header class="hero">
+    <h1>Piece by Piece</h1>
+    <p>A to-do list that paints your semester. Every task you finish uncovers part of a picture, and by finals week the pictures join into one scene.</p>
+    <a class="primary" href="planner.html">Open the planner</a>
+  </header>
+
   <main>
-    <h1>Comprehensive To-do List</h1>
-    <p>Welcome! Your tasks will live here.</p>
+    <!-- THE PROBLEM: write these three lines yourself, word for word. -->
+    <section class="card" id="problem">
+      <h2>The problem</h2>
+      <div class="lines">
+        <div class="line"><b>The problem:</b><p class="fill-in">Write this yourself: what's slow, broken or missing, and for whom?</p></div>
+        <div class="line"><b>How I found it:</b><p class="fill-in">Write this yourself: what you noticed, and how you know it's real.</p></div>
+        <div class="line"><b>What "fixed" looks like:</b><p class="fill-in">Write this yourself: how you'd know your solution worked.</p></div>
+      </div>
+    </section>
+
+    <section class="card" id="solution">
+      <h2>The solution</h2>
+      <p><strong>Piece by Piece</strong> is a weekly planner for the whole semester. Each week hides a picture cut into puzzle pieces, one set of pieces per task. Check a task off and its pieces appear. Finish the whole week and you see the full picture.</p>
+      <div class="preview" id="preview" aria-label="Preview of the semester scene"></div>
+      <ul class="features">
+        <li><b>Finish tasks, uncover a picture</b><span>Every task owns a piece of that week's picture. The pieces only show once the work is done.</span></li>
+        <li><b>Organized by week</b><span>Plan all 16 weeks at once. Give a task a due date and it lands in the right week.</span></li>
+        <li><b>Exams and quizzes stand out</b><span>They're color-coded, marked on the week strip, and counted down on the dashboard.</span></li>
+        <li><b>One scene for the semester</b><span>Week by week, the landscape goes from sunrise to finals-night fireworks. Download it as an image at the end.</span></li>
+        <li><b>Comprehensive</b><span>Courses, priorities, notes, tasks that repeat every week, overdue alerts, filters and backups.</span></li>
+        <li><b>Private</b><span>Everything stays in your own browser. There's no account and nothing is sent anywhere.</span></li>
+      </ul>
+      <p><a class="primary" href="planner.html" style="display:inline-block;text-decoration:none;padding:.7rem 1.2rem;border-radius:12px;">Open the planner</a></p>
+      <p class="muted small-text">I designed the planner and built it with Claude Code.</p>
+    </section>
+
+    <!-- DID IT WORK?: write these yourself after someone has used it. -->
+    <section class="card" id="did-it-work">
+      <h2>Did it work?</h2>
+      <div class="lines">
+        <div class="line"><b>How it was used, and by whom:</b><p class="fill-in">Write this yourself after testing.</p></div>
+        <div class="line"><b>Did it fix the problem? How do you know:</b><p class="fill-in">Write this yourself after testing.</p></div>
+        <div class="line"><b>What I changed after testing:</b><p class="fill-in">Write this yourself after testing.</p></div>
+      </div>
+    </section>
   </main>
-  <footer>Jordan Murgel</footer>
+
+  <footer><strong>Jordan Murgel</strong></footer>
+
+  <script src="js/scenes.js"></script>
+  <script>
+    // Preview: the first six weeks, with weeks 5 and 6 only partly uncovered.
+    (function () {
+      var S = window.PBPScenes;
+      document.getElementById('preview').innerHTML = S.render({
+        weeks: 16, from: 0, to: 5, seed: 42,
+        reveal: function (i) {
+          if (i < 4) return { mode: 'full' };
+          var n = i === 4 ? 8 : 9;
+          var done = i === 4 ? [0, 1, 2, 4, 6] : [1, 3];
+          return { mode: 'tiles', cells: S.tiles(i, n, 42), revealed: new Set(done) };
+        },
+      });
+    })();
+  </script>
 </body>
 </html>
