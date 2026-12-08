@@ -290,21 +290,6 @@ input[type=color] { width: 52px; height: 40px; border: 2px solid var(--line); bo
 .step-form { display: flex; gap: 8px; }
 .achieved-toggle { margin-top: 10px; font-weight: 600; color: var(--green); }
 
-/* ---------- import ---------- */
-.import-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; margin-top: 12px; }
-.import-side { display: flex; flex-direction: column; }
-.import-side .btn { align-self: flex-start; }
-.new-class { display: flex; gap: 10px; align-items: flex-end; }
-.new-class .field:first-child { flex: 1; }
-.preview-wrap { overflow-x: auto; }
-.preview { width: 100%; border-collapse: collapse; font-size: .88rem; }
-.preview th { text-align: left; color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; padding: 6px; }
-.preview td { padding: 5px 6px; border-top: 1px solid var(--line); }
-.preview td input:not([type=checkbox]), .preview td select { padding: 6px 8px; min-width: 110px; }
-.preview td:nth-child(2) input { min-width: 220px; }
-.preview td:last-child { white-space: nowrap; }
-.preview tr.off td { opacity: .45; }
-.preview input[type=checkbox] { accent-color: var(--pink); width: 17px; height: 17px; }
 
 /* ---------- footer, toast, celebrate ---------- */
 .foot { text-align: center; padding: 28px 16px 36px; font-size: 1.05rem; color: var(--pink-deep); }
@@ -336,7 +321,7 @@ input[type=color] { width: 52px; height: 40px; border: 2px solid var(--line); bo
   .weeks { padding: 10px 14px; }
   .page { padding: 14px; gap: 16px; }
   .card { padding: 18px 16px; }
-  .grid-3, .grid-2, .import-grid, .sched-days { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .sched-days { grid-template-columns: 1fr; }
   .line { grid-template-columns: 1fr; gap: 4px; }
   .week-layout { display: flex; flex-direction: column; }
   .week-layout .col { display: contents; }
