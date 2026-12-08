@@ -1,7 +1,7 @@
 /* Piece by Piece: Jordan's Fall 2026 planner.
  * Coursework comes built in (js/data.js). Everything Jordan changes is saved in
  * this browser only (localStorage): check-marks, added tasks and classes,
- * weekly reflections, goals and the chosen font.
+ * weekly reflections and goals.
  */
 (function () {
   'use strict';
@@ -23,13 +23,6 @@
     { v: 4, e: '🙂', label: 'Good' }, { v: 5, e: '🥰', label: 'Amazing' },
   ];
   const BOLTS = ['Barely', 'A little', 'Some', 'Very', 'Super'];
-  const FONTS = [
-    { id: 'clean', name: 'Clean', sample: 'Poppins' },
-    { id: 'elegant', name: 'Elegant', sample: 'Playfair + DM Sans' },
-    { id: 'bubbly', name: 'Bubbly', sample: 'Baloo' },
-    { id: 'handwritten', name: 'Handwritten', sample: 'Caveat headings' },
-    { id: 'simple', name: 'Simple', sample: 'System font' },
-  ];
   // Jordan's weekly class schedule. days: 1 = Monday … 5 = Friday. Times are 24-hour.
   const SCHEDULE = [
     { name: 'Principles of Management', short: 'MGMT', c: 'mgmt', days: [2, 4], start: '08:00', end: '09:15' },
@@ -43,11 +36,6 @@
     { name: 'Justice for Fraud Victims class', short: 'JFVP', c: 'jfvp', color: '#d6246e', days: [2, 4], start: '17:05', end: '18:20' },
   ];
   const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const ACCENTS = [
-    { id: 'pink', name: 'Pink', c: '#ff4f97' }, { id: 'coral', name: 'Coral', c: '#ff5a4e' }, { id: 'orange', name: 'Orange', c: '#f97316' },
-    { id: 'blue', name: 'Blue', c: '#2f86ff' }, { id: 'green', name: 'Green', c: '#1fae5b' }, { id: 'teal', name: 'Teal', c: '#0fa3a3' },
-    { id: 'gray', name: 'Gray', c: '#4b5563' },
-  ];
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uid = (p) => p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -70,8 +58,9 @@
   const currentWeek = () => clampWeek(rawWeekOf(today()));
 
   // ---------- saved state ----------
-  let saved = { done: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [], font: 'clean', accent: 'pink' };
+  let saved = { done: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [] };
   try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) saved = Object.assign(saved, s); } catch (e) { /* fresh start */ }
+  delete saved.font; delete saved.accent; delete saved.theme;
   const persist = () => localStorage.setItem(STORE, JSON.stringify(saved));
   if ((saved.dataVersion || 1) !== (DATA.version || 1)) {
     // Version 3 pre-checks earlier weeks: keep Jordan's own marks for everything else.
@@ -542,16 +531,6 @@
     img.src = url;
   }
 
-  // ---------- font picker ----------
-  function applyStyle() {
-    const h = document.documentElement;
-    const font = saved.font || 'clean', accent = saved.accent || 'pink';
-    h.dataset.font = font; h.dataset.accent = accent;
-    $('accentChoices').innerHTML = ACCENTS.map((a) => `<button type="button" class="swatch ${a.id === accent ? 'on' : ''}" data-accent-pick="${a.id}" style="--c:${a.c}" aria-pressed="${a.id === accent}"><i>${a.id === accent ? '✓' : ''}</i>${a.name}</button>`).join('');
-    $('fontChoices').innerHTML = FONTS.map((f) => `<button type="button" class="font-opt f-${f.id} ${f.id === font ? 'on' : ''}" data-font="${f.id}" aria-pressed="${f.id === font}"><b>${f.name}</b><small>${f.sample}</small></button>`).join('');
-  }
-
-
   // ---------- events ----------
   function fillAddSelects() {
     $('fCat').innerHTML = '<optgroup label="School">' + classes().map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('') + '</optgroup>' +
@@ -598,12 +577,7 @@
     if (gr && confirm('Delete this goal?')) { saved.goals = saved.goals.filter((g) => g.id !== gr.dataset.goalRemove); persist(); renderGoals(); }
     const sr = t.closest('[data-step-remove]');
     if (sr) { const [gid, sid] = sr.dataset.stepRemove.split(':'); const g = findGoal(gid); if (g) { g.steps = g.steps.filter((s) => s.id !== sid); persist(); renderGoals(); } }
-    const fo = t.closest('[data-font]');
-    if (fo && fo.classList.contains('font-opt')) { saved.font = fo.dataset.font; persist(); applyStyle(); }
-    const ap = t.closest('[data-accent-pick]'); if (ap) { saved.accent = ap.dataset.accentPick; persist(); applyStyle(); }
   });
-  $('btnStyle').addEventListener('click', () => $('styleSection').scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  $('btnStyleReset').addEventListener('click', () => { saved.font = 'clean'; saved.accent = 'pink'; persist(); applyStyle(); toast('Back to the original look ✿'); });
   $('rWent').addEventListener('input', (e) => { clearTimeout(reflTimer); $('rSaved').textContent = 'Saving…'; reflTimer = setTimeout(() => saveReflection({ went: e.target.value }), 400); });
   $('rBetter').addEventListener('input', (e) => { clearTimeout(reflTimer); $('rSaved').textContent = 'Saving…'; reflTimer = setTimeout(() => saveReflection({ better: e.target.value }), 400); });
   $('prevWeek').addEventListener('click', () => go('#week-' + clampWeek(ui.week - 1)));
@@ -624,7 +598,6 @@
   $('btnDownload').addEventListener('click', downloadPicture);
   $('celebrateClose').addEventListener('click', () => { $('celebrate').hidden = true; if ($('celebrate').dataset.finished) go('#home'); });
 
-  applyStyle();
   readHash();
   render();
 })();
