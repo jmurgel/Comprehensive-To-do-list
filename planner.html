@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piece by Piece · Planner</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app">
+  <header class="topbar">
+    <a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true"></span>Piece by Piece</a>
+    <div class="sem-info">
+      <strong id="semTitle"></strong>
+      <div class="overall" title="Everything you've finished this semester">
+        <div class="bar"><span id="overallBar"></span></div>
+        <span id="overallText"></span>
+      </div>
+    </div>
+    <nav class="views">
+      <button type="button" class="tab active" data-view="week">Weekly planner</button>
+      <button type="button" class="tab" data-view="scene">Semester scene</button>
+      <button type="button" class="ghost" id="btnSettings">Settings</button>
+    </nav>
+  </header>
+
+  <section class="strip-wrap" aria-label="Weeks of the semester">
+    <button type="button" class="ghost small" id="btnToday">This week</button>
+    <div class="strip" id="weekStrip"></div>
+  </section>
+
+  <main id="weekView" class="layout">
+    <div class="col">
+      <section class="card picture-card">
+        <div class="week-head">
+          <button type="button" class="nav-btn" id="prevWeek" aria-label="Previous week">&#8249;</button>
+          <div class="week-head-text">
+            <h1 id="weekTitle"></h1>
+            <p id="weekDates" class="muted"></p>
+          </div>
+          <button type="button" class="nav-btn" id="nextWeek" aria-label="Next week">&#8250;</button>
+        </div>
+        <div id="picture" class="picture"></div>
+        <div class="piece-meter">
+          <div class="bar"><span id="pieceBar"></span></div>
+          <span id="pieceText"></span>
+        </div>
+        <p id="sceneName" class="scene-name"></p>
+      </section>
+
+      <section class="card">
+        <h2>Upcoming exams &amp; quizzes</h2>
+        <ul id="assessments" class="mini-list"></ul>
+      </section>
+
+      <section class="card warn-card" id="overdueCard" hidden>
+        <h2>Overdue</h2>
+        <p class="muted small-text">Finish these, or move them to the current week.</p>
+        <ul id="overdue" class="mini-list"></ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card tasks-card">
+        <h2>Tasks this week</h2>
+        <form id="addForm" class="add-form" autocomplete="off">
+          <input id="fTitle" name="title" placeholder="Add a task, e.g. Read chapter 4" required maxlength="140">
+          <div class="add-row">
+            <select id="fCourse" name="course" aria-label="Course"></select>
+            <select id="fType" name="type" aria-label="Type"></select>
+            <input id="fDue" name="due" type="date" aria-label="Due date">
+            <select id="fPriority" name="priority" aria-label="Priority">
+              <option value="normal">Normal</option>
+              <option value="high">High priority</option>
+            </select>
+          </div>
+          <div class="add-row">
+            <label class="check"><input type="checkbox" id="fRepeat"> Repeat every week until</label>
+            <select id="fRepeatUntil" aria-label="Repeat until week" disabled></select>
+            <button type="submit" class="primary">Add task</button>
+          </div>
+        </form>
+        <div class="filters">
+          <select id="filterCourse" aria-label="Filter by course"></select>
+          <select id="filterType" aria-label="Filter by type"></select>
+          <label class="check"><input type="checkbox" id="filterHideDone"> Hide finished</label>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Courses</h2>
+        <ul id="courseStats" class="course-stats"></ul>
+      </section>
+    </div>
+  </main>
+
+  <main id="sceneView" class="scene-view" hidden>
+    <section class="card">
+      <div class="scene-head">
+        <div>
+          <h1 id="sceneTitle">Your semester scene</h1>
+          <p id="sceneSub" class="muted"></p>
+        </div>
+        <button type="button" class="primary" id="btnDownload">Download as image</button>
+      </div>
+      <div class="panorama-wrap">
+        <div id="panorama" class="panorama"></div>
+        <div id="panoramaLabels" class="panorama-labels"></div>
+      </div>
+      <div class="stats" id="sceneStats"></div>
+    </section>
+  </main>
+
+  <!-- task editor -->
+  <dialog id="editDialog">
+    <form method="dialog" id="editForm" class="dialog-form">
+      <h2>Edit task</h2>
+      <label>Task<input id="eTitle" required maxlength="140"></label>
+      <div class="two">
+        <label>Course<select id="eCourse"></select></label>
+        <label>Type<select id="eType"></select></label>
+      </div>
+      <div class="two">
+        <label>Due date<input id="eDue" type="date"></label>
+        <label>Week<select id="eWeek"></select></label>
+      </div>
+      <label>Priority<select id="ePriority"><option value="normal">Normal</option><option value="high">High priority</option></select></label>
+      <label>Notes<textarea id="eNotes" rows="3" maxlength="1000"></textarea></label>
+      <div class="dialog-actions">
+        <button type="button" class="danger" id="eDelete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="ghost" id="eCancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- setup / settings -->
+  <dialog id="setupDialog">
+    <form method="dialog" id="setupForm" class="dialog-form">
+      <h2 id="setupHeading">Set up your semester</h2>
+      <p id="setupIntro" class="muted">Every week gets its own hidden picture. Each task you finish uncovers a piece of it.</p>
+      <label>Semester name<input id="sName" required maxlength="60" placeholder="Spring 2027"></label>
+      <div class="two">
+        <label>First day of week 1<input id="sStart" type="date" required></label>
+        <label>Number of weeks<input id="sWeeks" type="number" min="1" max="30" required></label>
+      </div>
+      <fieldset>
+        <legend>Courses</legend>
+        <ul id="courseEditor" class="course-editor"></ul>
+        <div class="add-row">
+          <input id="newCourse" placeholder="Add a course, e.g. BMIS 235" maxlength="40">
+          <button type="button" class="ghost" id="addCourse">Add</button>
+        </div>
+      </fieldset>
+      <fieldset id="dataTools">
+        <legend>Your data</legend>
+        <p class="muted small-text">Everything is saved in this browser only. Export a backup to move it to another device.</p>
+        <div class="add-row">
+          <button type="button" class="ghost" id="btnExport">Export backup</button>
+          <label class="ghost file-btn">Import a backup file<input type="file" id="importFile" accept="application/json"></label>
+          <button type="button" class="danger" id="btnReset">Erase everything</button>
+        </div>
+      </fieldset>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="btnSample">Try a sample semester</button>
+        <span class="spacer"></span>
+        <button type="button" class="ghost" id="setupCancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="celebrate" class="celebrate" hidden>
+    <div class="celebrate-card">
+      <p class="eyebrow" id="celebrateEyebrow"></p>
+      <h2 id="celebrateTitle"></h2>
+      <div id="celebratePic" class="celebrate-pic"></div>
+      <button type="button" class="primary" id="celebrateClose">Keep going</button>
+    </div>
+  </div>
+
+  <script src="js/scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
