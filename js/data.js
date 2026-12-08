@@ -1,5 +1,6 @@
 /* Jordan's Fall 2026 coursework, built from the course syllabi and Canvas schedules. */
 window.PBP_DATA = {
+ "version": 2,
  "semester": {
   "name": "Fall 2026",
   "start": "2026-08-31",
@@ -21,7 +22,7 @@ window.PBP_DATA = {
   {
    "id": "mgmt",
    "name": "MGMT 350",
-   "color": "#a35cf0",
+   "color": "#3fa7d6",
    "full": "Human Resource Management"
   },
   {
@@ -39,7 +40,7 @@ window.PBP_DATA = {
   {
    "id": "phil",
    "name": "PHIL 201",
-   "color": "#5b7cff",
+   "color": "#7cb342",
    "full": "Philosophy of Human Nature"
   },
   {
@@ -56,8 +57,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 1,
-   "due": "2026-08-31",
-   "done": true
+   "due": "2026-08-31"
   },
   {
    "id": "3aeb5f253c",
@@ -65,8 +65,7 @@ window.PBP_DATA = {
    "type": "other",
    "title": "Lab: Introduction to Scientific Inquiry",
    "week": 1,
-   "notes": "Labs meet this week.",
-   "done": true
+   "notes": "Labs meet this week."
   },
   {
    "id": "ac71df9379",
@@ -74,8 +73,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "DocuSign waiver (sign electronically)",
    "week": 1,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "0677e5706b",
@@ -83,8 +81,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Course materials check-in",
    "week": 1,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "de0e65c555",
@@ -93,8 +90,7 @@ window.PBP_DATA = {
    "title": "Rubin and Fisher tests + Notecards",
    "week": 1,
    "due": "2026-09-01",
-   "notes": "Due at end of class.",
-   "done": true
+   "notes": "Due at end of class."
   },
   {
    "id": "90959c8fcf",
@@ -102,8 +98,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read the syllabus + timeline (workbook p. 69)",
    "week": 1,
-   "due": "2026-09-01",
-   "done": true
+   "due": "2026-09-01"
   },
   {
    "id": "bc265169d0",
@@ -111,8 +106,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Healing Earth: Intro",
    "week": 1,
-   "due": "2026-09-02",
-   "done": true
+   "due": "2026-09-02"
   },
   {
    "id": "1fa6e9cff7",
@@ -120,8 +114,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 1,
-   "due": "2026-09-02",
-   "done": true
+   "due": "2026-09-02"
   },
   {
    "id": "bf9efa647f",
@@ -129,8 +122,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 1: The Role of Information Systems in Business",
    "week": 1,
-   "due": "2026-09-03",
-   "done": true
+   "due": "2026-09-03"
   },
   {
    "id": "55e54a26d4",
@@ -138,8 +130,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "CA-1",
    "week": 1,
-   "due": "2026-09-03",
-   "done": true
+   "due": "2026-09-03"
   },
   {
    "id": "abb3693dda",
@@ -148,8 +139,7 @@ window.PBP_DATA = {
    "title": "Read Apology, pp. 21-32 (questions 1-17)",
    "week": 1,
    "due": "2026-09-03",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "850c7f7ea4",
@@ -157,8 +147,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 1",
    "week": 1,
-   "due": "2026-09-04",
-   "done": true
+   "due": "2026-09-04"
   },
   {
    "id": "64f8ae06e7",
@@ -167,8 +156,7 @@ window.PBP_DATA = {
    "title": "Intro form",
    "week": 1,
    "due": "2026-09-04",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "b88e1c0a45",
@@ -177,8 +165,7 @@ window.PBP_DATA = {
    "title": "Video introduction",
    "week": 1,
    "due": "2026-09-04",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "1899890b44",
@@ -187,8 +174,7 @@ window.PBP_DATA = {
    "title": "\"What I wish...\"",
    "week": 1,
    "due": "2026-09-04",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "b61d2b6d61",
@@ -196,8 +182,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 2,
-   "due": "2026-09-07",
-   "done": true
+   "due": "2026-09-07"
   },
   {
    "id": "dfeed89584",
@@ -205,8 +190,7 @@ window.PBP_DATA = {
    "type": "other",
    "title": "Hemmingson Greenhouse planting session",
    "week": 2,
-   "notes": "No regular lab. Attend one session. The syllabus says 8/8 or 8/9, which is probably 9/8 or 9/9.",
-   "done": true
+   "notes": "No regular lab. Attend one session. The syllabus says 8/8 or 8/9, which is probably 9/8 or 9/9."
   },
   {
    "id": "5ef4549070",
@@ -214,8 +198,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 2: Technology Foundations",
    "week": 2,
-   "due": "2026-09-08",
-   "done": true
+   "due": "2026-09-08"
   },
   {
    "id": "46ade29c17",
@@ -223,8 +206,7 @@ window.PBP_DATA = {
    "type": "quiz",
    "title": "Chapter 2 quiz",
    "week": 2,
-   "due": "2026-09-08",
-   "done": true
+   "due": "2026-09-08"
   },
   {
    "id": "9ba80fe5cd",
@@ -232,8 +214,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "First Resume",
    "week": 2,
-   "due": "2026-09-08",
-   "done": true
+   "due": "2026-09-08"
   },
   {
    "id": "ff6128b333",
@@ -242,8 +223,7 @@ window.PBP_DATA = {
    "title": "Read Apology, pp. 32-46 (questions 18-24)",
    "week": 2,
    "due": "2026-09-08",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "bff8626221",
@@ -251,8 +231,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 2,
-   "due": "2026-09-09",
-   "done": true
+   "due": "2026-09-09"
   },
   {
    "id": "86313207c5",
@@ -260,8 +239,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "CA-2",
    "week": 2,
-   "due": "2026-09-10",
-   "done": true
+   "due": "2026-09-10"
   },
   {
    "id": "c383206b8c",
@@ -270,8 +248,7 @@ window.PBP_DATA = {
    "title": "Read Republic Book 5, pp. 166-175",
    "week": 2,
    "due": "2026-09-10",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "24c9a73362",
@@ -280,8 +257,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 1",
    "week": 2,
    "due": "2026-09-13",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "f57bd2e06e",
@@ -289,8 +265,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 2",
    "week": 3,
-   "due": "2026-09-14",
-   "done": true
+   "due": "2026-09-14"
   },
   {
    "id": "3227b9bf12",
@@ -298,8 +273,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 3,
-   "due": "2026-09-14",
-   "done": true
+   "due": "2026-09-14"
   },
   {
    "id": "eb571b229b",
@@ -307,8 +281,7 @@ window.PBP_DATA = {
    "type": "other",
    "title": "Lab: Conducting a Scientific Investigation",
    "week": 3,
-   "notes": "Labs DO meet Tuesday 9/15.",
-   "done": true
+   "notes": "Labs DO meet Tuesday 9/15."
   },
   {
    "id": "664de96ed6",
@@ -316,8 +289,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Introduction to Scientific Inquiry",
    "week": 3,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "489dd9f456",
@@ -326,8 +298,7 @@ window.PBP_DATA = {
    "title": "Gemini Notebook",
    "week": 3,
    "due": "2026-09-15",
-   "notes": "Due before class.",
-   "done": true
+   "notes": "Due before class."
   },
   {
    "id": "585d0fda2d",
@@ -335,8 +306,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 1: Why Study HRM? (pp. 4-13)",
    "week": 3,
-   "due": "2026-09-15",
-   "done": true
+   "due": "2026-09-15"
   },
   {
    "id": "ed5ea10606",
@@ -344,8 +314,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Healing Earth: Kakadu & Mirrar, Biodiversity & Science, LS Intro",
    "week": 3,
-   "due": "2026-09-16",
-   "done": true
+   "due": "2026-09-16"
   },
   {
    "id": "3237d2beae",
@@ -354,8 +323,7 @@ window.PBP_DATA = {
    "title": "Online Quiz 1 & Fundamentals",
    "week": 3,
    "due": "2026-09-16",
-   "notes": "Due Wednesday.",
-   "done": true
+   "notes": "Due Wednesday."
   },
   {
    "id": "f160fb9b6f",
@@ -364,8 +332,7 @@ window.PBP_DATA = {
    "title": "Wizards & Prophets",
    "week": 3,
    "due": "2026-09-16",
-   "notes": "Due Wednesday.",
-   "done": true
+   "notes": "Due Wednesday."
   },
   {
    "id": "ce4b0b81fc",
@@ -373,8 +340,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 3,
-   "due": "2026-09-16",
-   "done": true
+   "due": "2026-09-16"
   },
   {
    "id": "45f04a7ace",
@@ -382,8 +348,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 3: Networks, Connectivity, and Cloud Computing",
    "week": 3,
-   "due": "2026-09-17",
-   "done": true
+   "due": "2026-09-17"
   },
   {
    "id": "c4afb0270b",
@@ -391,8 +356,7 @@ window.PBP_DATA = {
    "type": "quiz",
    "title": "Chapter 3 quiz",
    "week": 3,
-   "due": "2026-09-17",
-   "done": true
+   "due": "2026-09-17"
   },
   {
    "id": "f915f2ca2e",
@@ -400,8 +364,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "CA-3",
    "week": 3,
-   "due": "2026-09-17",
-   "done": true
+   "due": "2026-09-17"
   },
   {
    "id": "c9f8dce0aa",
@@ -409,8 +372,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 2: Strategic Planning & High-Performance Work Systems (pp. 38-51)",
    "week": 3,
-   "due": "2026-09-17",
-   "done": true
+   "due": "2026-09-17"
   },
   {
    "id": "9b1e7163fa",
@@ -419,8 +381,7 @@ window.PBP_DATA = {
    "title": "Group Project Part 1",
    "week": 3,
    "due": "2026-09-17",
-   "notes": "Due at end of class.",
-   "done": true
+   "notes": "Due at end of class."
   },
   {
    "id": "d396cec726",
@@ -429,8 +390,7 @@ window.PBP_DATA = {
    "title": "Read Republic Book 6, pp. 176-198",
    "week": 3,
    "due": "2026-09-17",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "b66abb6568",
@@ -439,8 +399,7 @@ window.PBP_DATA = {
    "title": "Case Study: Kakadu & Mirrar",
    "week": 3,
    "due": "2026-09-18",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "fb883bb5b7",
@@ -449,8 +408,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 2",
    "week": 3,
    "due": "2026-09-20",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "472ecda66b",
@@ -458,8 +416,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 3",
    "week": 4,
-   "due": "2026-09-21",
-   "done": true
+   "due": "2026-09-21"
   },
   {
    "id": "f8b6043037",
@@ -467,16 +424,14 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 4,
-   "due": "2026-09-21",
-   "done": true
+   "due": "2026-09-21"
   },
   {
    "id": "c024444f86",
    "c": "lab",
    "type": "other",
    "title": "Lab: Water Week 1 - Your Local Water",
-   "week": 4,
-   "done": true
+   "week": 4
   },
   {
    "id": "e317bc91e0",
@@ -484,8 +439,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Conducting a Scientific Investigation",
    "week": 4,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "cb6162508b",
@@ -493,8 +447,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 4: Managing Data and Business Analytics",
    "week": 4,
-   "due": "2026-09-22",
-   "done": true
+   "due": "2026-09-22"
   },
   {
    "id": "37d2cd4ebf",
@@ -502,8 +455,7 @@ window.PBP_DATA = {
    "type": "quiz",
    "title": "Chapter 4 quiz",
    "week": 4,
-   "due": "2026-09-22",
-   "done": true
+   "due": "2026-09-22"
   },
   {
    "id": "dc773c63b5",
@@ -512,8 +464,7 @@ window.PBP_DATA = {
    "title": "Read: Counseling and Discipline (pp. 361-368)",
    "week": 4,
    "due": "2026-09-22",
-   "notes": "Guest speaker Keith Lucas.",
-   "done": true
+   "notes": "Guest speaker Keith Lucas."
   },
   {
    "id": "0365b8a2b9",
@@ -522,8 +473,7 @@ window.PBP_DATA = {
    "title": "Read Republic Books 6-7, pp. 198-215",
    "week": 4,
    "due": "2026-09-22",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "bff3b5572e",
@@ -531,8 +481,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Healing Earth: Biodiversity",
    "week": 4,
-   "due": "2026-09-23",
-   "done": true
+   "due": "2026-09-23"
   },
   {
    "id": "5e11cf5bcc",
@@ -540,8 +489,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 4,
-   "due": "2026-09-23",
-   "done": true
+   "due": "2026-09-23"
   },
   {
    "id": "959059e4c6",
@@ -549,8 +497,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "CA-4",
    "week": 4,
-   "due": "2026-09-24",
-   "done": true
+   "due": "2026-09-24"
   },
   {
    "id": "b3b7e7b3a9",
@@ -558,8 +505,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 2: DEI & The Upshot (pp. 52-56)",
    "week": 4,
-   "due": "2026-09-24",
-   "done": true
+   "due": "2026-09-24"
   },
   {
    "id": "f4ca0b9b08",
@@ -568,8 +514,7 @@ window.PBP_DATA = {
    "title": "First Resume - the CPD Way",
    "week": 4,
    "due": "2026-09-24",
-   "notes": "Due at end of class.",
-   "done": true
+   "notes": "Due at end of class."
   },
   {
    "id": "69fb2106b0",
@@ -578,8 +523,7 @@ window.PBP_DATA = {
    "title": "Read Republic, finish Book 7, pp. 215-237",
    "week": 4,
    "due": "2026-09-24",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "42e2c4b5db",
@@ -588,8 +532,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 3",
    "week": 4,
    "due": "2026-09-27",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "47cbf8ac2a",
@@ -597,8 +540,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 4",
    "week": 5,
-   "due": "2026-09-28",
-   "done": true
+   "due": "2026-09-28"
   },
   {
    "id": "277a9925ba",
@@ -606,16 +548,14 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 5,
-   "due": "2026-09-28",
-   "done": true
+   "due": "2026-09-28"
   },
   {
    "id": "0118a30dba",
    "c": "lab",
    "type": "other",
    "title": "Lab: Water Week 2 - Water Quality Testing",
-   "week": 5,
-   "done": true
+   "week": 5
   },
   {
    "id": "f7f6dfaa1a",
@@ -623,8 +563,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Water Week 1",
    "week": 5,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "5825050c14",
@@ -632,8 +571,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "CA-5",
    "week": 5,
-   "due": "2026-09-29",
-   "done": true
+   "due": "2026-09-29"
   },
   {
    "id": "d2d942a6ac",
@@ -641,8 +579,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 3: Managing People Fairly & EEO Laws (pp. 77-91)",
    "week": 5,
-   "due": "2026-09-29",
-   "done": true
+   "due": "2026-09-29"
   },
   {
    "id": "1b87959208",
@@ -651,8 +588,7 @@ window.PBP_DATA = {
    "title": "Peer Resume Reviews",
    "week": 5,
    "due": "2026-09-29",
-   "notes": "Due at end of class.",
-   "done": true
+   "notes": "Due at end of class."
   },
   {
    "id": "48a7bf54a0",
@@ -661,8 +597,7 @@ window.PBP_DATA = {
    "title": "Plato reflection paper",
    "week": 5,
    "due": "2026-09-29",
-   "notes": "Write at home (max 2 pages), hand in at the exam.",
-   "done": true
+   "notes": "Write at home (max 2 pages), hand in at the exam."
   },
   {
    "id": "2d91cdc588",
@@ -672,8 +607,7 @@ window.PBP_DATA = {
    "week": 5,
    "due": "2026-09-29",
    "notes": "Review sheet on workbook p. 90.",
-   "high": true,
-   "done": true
+   "high": true
   },
   {
    "id": "10a8fd9652",
@@ -681,8 +615,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 5,
-   "due": "2026-09-30",
-   "done": true
+   "due": "2026-09-30"
   },
   {
    "id": "ac691459e4",
@@ -691,8 +624,7 @@ window.PBP_DATA = {
    "title": "Read: Organizational Ethics & Personal Responsibility (pp. 514-524)",
    "week": 5,
    "due": "2026-10-01",
-   "notes": "No class meeting.",
-   "done": true
+   "notes": "No class meeting."
   },
   {
    "id": "2bc180fdd8",
@@ -701,8 +633,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 1, pp. 3-21 + biography (p. 73)",
    "week": 5,
    "due": "2026-10-01",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "3a7b4939ee",
@@ -711,8 +642,7 @@ window.PBP_DATA = {
    "title": "Online Quiz 2 & Fundamentals",
    "week": 5,
    "due": "2026-10-02",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "ff0de5b71c",
@@ -721,8 +651,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 4",
    "week": 5,
    "due": "2026-10-04",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "71f8a53506",
@@ -730,8 +659,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 6,
-   "due": "2026-10-05",
-   "done": true
+   "due": "2026-10-05"
   },
   {
    "id": "5695b6d020",
@@ -739,8 +667,7 @@ window.PBP_DATA = {
    "type": "other",
    "title": "Lab: Water Week 3 - Stream Sampling field trip",
    "week": 6,
-   "notes": "Dress for work and weather.",
-   "done": true
+   "notes": "Dress for work and weather."
   },
   {
    "id": "551842e7e3",
@@ -748,16 +675,14 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Water Week 2",
    "week": 6,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "f4b9394eb0",
    "c": "lab",
    "type": "reading",
    "title": "Readings + pre-lab activity for Water Week 4",
-   "week": 6,
-   "done": true
+   "week": 6
   },
   {
    "id": "214c072772",
@@ -766,8 +691,7 @@ window.PBP_DATA = {
    "title": "Truly Human Leadership Kahoot",
    "week": 6,
    "due": "2026-10-06",
-   "notes": "Due before class.",
-   "done": true
+   "notes": "Due before class."
   },
   {
    "id": "f055ba57b3",
@@ -775,8 +699,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 3: Microaggressions & Religious Discrimination (pp. 92-100)",
    "week": 6,
-   "due": "2026-10-06",
-   "done": true
+   "due": "2026-10-06"
   },
   {
    "id": "014771c1c5",
@@ -785,8 +708,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 2 + tripartition (p. 74) + Genesis 3",
    "week": 6,
    "due": "2026-10-06",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "f9258b89b8",
@@ -796,8 +718,7 @@ window.PBP_DATA = {
    "week": 6,
    "due": "2026-10-07",
    "notes": "Closed book. Bring a basic four-function calculator.",
-   "high": true,
-   "done": true
+   "high": true
   },
   {
    "id": "0037e10bdd",
@@ -805,8 +726,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Healing Earth: Natural Resources",
    "week": 6,
-   "due": "2026-10-07",
-   "done": true
+   "due": "2026-10-07"
   },
   {
    "id": "48516d4769",
@@ -815,8 +735,7 @@ window.PBP_DATA = {
    "title": "ESA Assignment",
    "week": 6,
    "due": "2026-10-07",
-   "notes": "Due Wednesday.",
-   "done": true
+   "notes": "Due Wednesday."
   },
   {
    "id": "a81fdb9bdb",
@@ -824,8 +743,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 6,
-   "due": "2026-10-07",
-   "done": true
+   "due": "2026-10-07"
   },
   {
    "id": "bf41946759",
@@ -834,8 +752,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 3 + notes on Cicero (p. 75)",
    "week": 6,
    "due": "2026-10-08",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "a00c1c26f6",
@@ -843,8 +760,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 5",
    "week": 6,
-   "due": "2026-10-09",
-   "done": true
+   "due": "2026-10-09"
   },
   {
    "id": "f38d005cc4",
@@ -853,8 +769,7 @@ window.PBP_DATA = {
    "title": "Salmon Genetics",
    "week": 6,
    "due": "2026-10-09",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "6b2a30bfa8",
@@ -862,8 +777,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 6",
    "week": 7,
-   "due": "2026-10-12",
-   "done": true
+   "due": "2026-10-12"
   },
   {
    "id": "2ceb4fe9c0",
@@ -871,16 +785,14 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 7,
-   "due": "2026-10-12",
-   "done": true
+   "due": "2026-10-12"
   },
   {
    "id": "044a4da5bf",
    "c": "lab",
    "type": "other",
    "title": "Lab: Water Week 4 - Water Quality Analysis",
-   "week": 7,
-   "done": true
+   "week": 7
   },
   {
    "id": "cd85d1f15c",
@@ -888,8 +800,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Stream Sampling Techniques",
    "week": 7,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "4e3c1402fc",
@@ -898,8 +809,7 @@ window.PBP_DATA = {
    "title": "Read Ch 4",
    "week": 7,
    "due": "2026-10-13",
-   "notes": "Guest speakers from the Gund Company.",
-   "done": true
+   "notes": "Guest speakers from the Gund Company."
   },
   {
    "id": "24409b4dc8",
@@ -908,8 +818,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 4",
    "week": 7,
    "due": "2026-10-13",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "8301f5013f",
@@ -917,8 +826,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 7,
-   "due": "2026-10-14",
-   "done": true
+   "due": "2026-10-14"
   },
   {
    "id": "98c0136334",
@@ -926,8 +834,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 5: Automation in Business Processes",
    "week": 7,
-   "due": "2026-10-15",
-   "done": true
+   "due": "2026-10-15"
   },
   {
    "id": "3fba14ec95",
@@ -935,8 +842,7 @@ window.PBP_DATA = {
    "type": "quiz",
    "title": "Chapter 5 quiz",
    "week": 7,
-   "due": "2026-10-15",
-   "done": true
+   "due": "2026-10-15"
   },
   {
    "id": "162c52ed50",
@@ -944,8 +850,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "TA-1 (Visualization Lab)",
    "week": 7,
-   "due": "2026-10-15",
-   "done": true
+   "due": "2026-10-15"
   },
   {
    "id": "f3bcdb5d5d",
@@ -953,8 +858,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 4: Workforce Planning (pp. 117-118)",
    "week": 7,
-   "due": "2026-10-15",
-   "done": true
+   "due": "2026-10-15"
   },
   {
    "id": "c81b961f21",
@@ -962,8 +866,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Start-Stop-Continue Survey",
    "week": 7,
-   "due": "2026-10-15",
-   "done": true
+   "due": "2026-10-15"
   },
   {
    "id": "4cdae464cf",
@@ -972,8 +875,7 @@ window.PBP_DATA = {
    "title": "Resubmit First Resume - the CPD Way",
    "week": 7,
    "due": "2026-10-15",
-   "notes": "Due at end of class.",
-   "done": true
+   "notes": "Due at end of class."
   },
   {
    "id": "9aa2544d16",
@@ -982,8 +884,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 5",
    "week": 7,
    "due": "2026-10-15",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "f63a81d475",
@@ -992,8 +893,7 @@ window.PBP_DATA = {
    "title": "Online Quiz 3 & Fundamentals",
    "week": 7,
    "due": "2026-10-16",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "944452b6be",
@@ -1002,8 +902,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 5 & 6",
    "week": 7,
    "due": "2026-10-18",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "076b321363",
@@ -1011,8 +910,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 8,
-   "due": "2026-10-19",
-   "done": true
+   "due": "2026-10-19"
   },
   {
    "id": "6873d27568",
@@ -1020,8 +918,7 @@ window.PBP_DATA = {
    "type": "other",
    "title": "Hemmingson Greenhouse session",
    "week": 8,
-   "notes": "No regular lab. Attend one session: 10/20 or 10/21.",
-   "done": true
+   "notes": "No regular lab. Attend one session: 10/20 or 10/21."
   },
   {
    "id": "dd9239d9a7",
@@ -1029,8 +926,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "TA-2a (Automation Prep)",
    "week": 8,
-   "due": "2026-10-20",
-   "done": true
+   "due": "2026-10-20"
   },
   {
    "id": "121707571c",
@@ -1039,8 +935,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 6",
    "week": 8,
    "due": "2026-10-20",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "85920b779b",
@@ -1048,8 +943,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 7",
    "week": 8,
-   "due": "2026-10-21",
-   "done": true
+   "due": "2026-10-21"
   },
   {
    "id": "995482dd4d",
@@ -1058,8 +952,7 @@ window.PBP_DATA = {
    "title": "Exam I",
    "week": 8,
    "due": "2026-10-21",
-   "high": true,
-   "done": true
+   "high": true
   },
   {
    "id": "2b6775f8b4",
@@ -1067,8 +960,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 8,
-   "due": "2026-10-21",
-   "done": true
+   "due": "2026-10-21"
   },
   {
    "id": "e63eb7a200",
@@ -1076,8 +968,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 4: Job Analysis (pp. 118-125)",
    "week": 8,
-   "due": "2026-10-22",
-   "done": true
+   "due": "2026-10-22"
   },
   {
    "id": "cd5c6df3ad",
@@ -1086,8 +977,7 @@ window.PBP_DATA = {
    "title": "Group Project Part 2",
    "week": 8,
    "due": "2026-10-22",
-   "notes": "Due at end of class.",
-   "done": true
+   "notes": "Due at end of class."
   },
   {
    "id": "068bbce708",
@@ -1096,8 +986,7 @@ window.PBP_DATA = {
    "title": "Job Ad",
    "week": 8,
    "due": "2026-10-22",
-   "notes": "Due at end of class.",
-   "done": true
+   "notes": "Due at end of class."
   },
   {
    "id": "d0a13fe857",
@@ -1106,8 +995,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 7, pp. 117-129",
    "week": 8,
    "due": "2026-10-22",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "612a0d011c",
@@ -1115,8 +1003,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 8",
    "week": 9,
-   "due": "2026-10-26",
-   "done": true
+   "due": "2026-10-26"
   },
   {
    "id": "7e53d7c9aa",
@@ -1124,8 +1011,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 9,
-   "due": "2026-10-26",
-   "done": true
+   "due": "2026-10-26"
   },
   {
    "id": "ab6eed7aa0",
@@ -1133,8 +1019,7 @@ window.PBP_DATA = {
    "type": "other",
    "title": "Lab: Sustainable Agriculture field trip",
    "week": 9,
-   "notes": "Dress for weather and work. No open-toe shoes.",
-   "done": true
+   "notes": "Dress for weather and work. No open-toe shoes."
   },
   {
    "id": "6ae943ff25",
@@ -1142,8 +1027,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Water Week 4",
    "week": 9,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "e869fc0b47",
@@ -1151,8 +1035,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 6: Artificial Intelligence in Business",
    "week": 9,
-   "due": "2026-10-27",
-   "done": true
+   "due": "2026-10-27"
   },
   {
    "id": "6cbec2fc08",
@@ -1160,8 +1043,7 @@ window.PBP_DATA = {
    "type": "quiz",
    "title": "Chapter 6 quiz",
    "week": 9,
-   "due": "2026-10-27",
-   "done": true
+   "due": "2026-10-27"
   },
   {
    "id": "455303dcba",
@@ -1169,8 +1051,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "TA-2b (Automation Lab)",
    "week": 9,
-   "due": "2026-10-27",
-   "done": true
+   "due": "2026-10-27"
   },
   {
    "id": "5ecb4e038c",
@@ -1179,8 +1060,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 7, pp. 129-137",
    "week": 9,
    "due": "2026-10-27",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "5930271640",
@@ -1188,8 +1068,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 9,
-   "due": "2026-10-28",
-   "done": true
+   "due": "2026-10-28"
   },
   {
    "id": "f6a1237643",
@@ -1198,8 +1077,7 @@ window.PBP_DATA = {
    "title": "Test 1",
    "week": 9,
    "due": "2026-10-29",
-   "high": true,
-   "done": true
+   "high": true
   },
   {
    "id": "af2527f3cc",
@@ -1208,8 +1086,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 8",
    "week": 9,
    "due": "2026-10-29",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "2c1e0acbd2",
@@ -1218,8 +1095,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 7 & 8",
    "week": 9,
    "due": "2026-11-01",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "20c5a0df20",
@@ -1227,16 +1103,14 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 10,
-   "due": "2026-11-02",
-   "done": true
+   "due": "2026-11-02"
   },
   {
    "id": "0df4f17fdc",
    "c": "lab",
    "type": "other",
    "title": "Lab: Fermentation",
-   "week": 10,
-   "done": true
+   "week": 10
   },
   {
    "id": "9e5d5a41b6",
@@ -1244,8 +1118,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Sustainable Agriculture Field Trip Reflection",
    "week": 10,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "f17018c151",
@@ -1253,8 +1126,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 7: Evaluating and Developing Technology Solutions",
    "week": 10,
-   "due": "2026-11-03",
-   "done": true
+   "due": "2026-11-03"
   },
   {
    "id": "e827738d98",
@@ -1262,8 +1134,7 @@ window.PBP_DATA = {
    "type": "quiz",
    "title": "Chapter 7 quiz",
    "week": 10,
-   "due": "2026-11-03",
-   "done": true
+   "due": "2026-11-03"
   },
   {
    "id": "350bec0dc9",
@@ -1271,8 +1142,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "CA-6",
    "week": 10,
-   "due": "2026-11-03",
-   "done": true
+   "due": "2026-11-03"
   },
   {
    "id": "76fa4245ed",
@@ -1281,8 +1151,7 @@ window.PBP_DATA = {
    "title": "Read Ch 5 part 1",
    "week": 10,
    "due": "2026-11-03",
-   "notes": "Test review in class.",
-   "done": true
+   "notes": "Test review in class."
   },
   {
    "id": "8f75fa3622",
@@ -1291,8 +1160,7 @@ window.PBP_DATA = {
    "title": "Read Confessions Book 9",
    "week": 10,
    "due": "2026-11-03",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "ef1ae9bb78",
@@ -1302,8 +1170,7 @@ window.PBP_DATA = {
    "week": 10,
    "due": "2026-11-04",
    "notes": "Closed book. Bring a basic four-function calculator.",
-   "high": true,
-   "done": true
+   "high": true
   },
   {
    "id": "dadbf33b3d",
@@ -1311,8 +1178,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Healing Earth: Energy + Food",
    "week": 10,
-   "due": "2026-11-04",
-   "done": true
+   "due": "2026-11-04"
   },
   {
    "id": "400624d90b",
@@ -1320,8 +1186,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 10,
-   "due": "2026-11-04",
-   "done": true
+   "due": "2026-11-04"
   },
   {
    "id": "3d007dcfeb",
@@ -1330,8 +1195,7 @@ window.PBP_DATA = {
    "title": "Read Ch 5 part 2 + Ch 6: Selection Process & Interviews (pp. 190-209)",
    "week": 10,
    "due": "2026-11-05",
-   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "921572c51b",
@@ -1340,8 +1204,7 @@ window.PBP_DATA = {
    "title": "Read: Recruiting Process (pp. 156-176)",
    "week": 10,
    "due": "2026-11-05",
-   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "80e23936c0",
@@ -1350,8 +1213,7 @@ window.PBP_DATA = {
    "title": "Job Ad Targeted Resume",
    "week": 10,
    "due": "2026-11-05",
-   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "86d5394a7f",
@@ -1360,8 +1222,7 @@ window.PBP_DATA = {
    "title": "Zine exercise",
    "week": 10,
    "due": "2026-11-05",
-   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "3a67301cbb",
@@ -1370,8 +1231,7 @@ window.PBP_DATA = {
    "title": "Group Project Part 3",
    "week": 10,
    "due": "2026-11-05",
-   "notes": "The old schedule doesn't show a date for this. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "The old schedule doesn't show a date for this. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "2458c9b19d",
@@ -1380,8 +1240,7 @@ window.PBP_DATA = {
    "title": "Augustine reflection paper",
    "week": 10,
    "due": "2026-11-05",
-   "notes": "Write at home (max 2 pages), hand in at the exam.",
-   "done": true
+   "notes": "Write at home (max 2 pages), hand in at the exam."
   },
   {
    "id": "678dee8b15",
@@ -1391,8 +1250,7 @@ window.PBP_DATA = {
    "week": 10,
    "due": "2026-11-05",
    "notes": "Review sheet on workbook p. 91.",
-   "high": true,
-   "done": true
+   "high": true
   },
   {
    "id": "2346973de5",
@@ -1400,8 +1258,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 9",
    "week": 10,
-   "due": "2026-11-06",
-   "done": true
+   "due": "2026-11-06"
   },
   {
    "id": "5ffea36b40",
@@ -1410,8 +1267,7 @@ window.PBP_DATA = {
    "title": "Photosynthesis practice",
    "week": 10,
    "due": "2026-11-06",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "6689f7aa59",
@@ -1419,16 +1275,14 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 11,
-   "due": "2026-11-09",
-   "done": true
+   "due": "2026-11-09"
   },
   {
    "id": "8fdc869a37",
    "c": "lab",
    "type": "other",
    "title": "Lab: Ecosystem Structure - Owl Pellets",
-   "week": 11,
-   "done": true
+   "week": 11
   },
   {
    "id": "55ae92436f",
@@ -1436,8 +1290,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Fermentation",
    "week": 11,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "50296d0bb2",
@@ -1445,8 +1298,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "TA-3 (HTML-1)",
    "week": 11,
-   "due": "2026-11-10",
-   "done": true
+   "due": "2026-11-10"
   },
   {
    "id": "d0b261cb31",
@@ -1455,8 +1307,7 @@ window.PBP_DATA = {
    "title": "Read Ch 6: Background Checks & Hiring (pp. 211-215)",
    "week": 11,
    "due": "2026-11-10",
-   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "4985709712",
@@ -1465,8 +1316,7 @@ window.PBP_DATA = {
    "title": "Group Project Part 4",
    "week": 11,
    "due": "2026-11-10",
-   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "b8ee7cde8a",
@@ -1475,8 +1325,7 @@ window.PBP_DATA = {
    "title": "Read Bacon, Great Instauration, pp. 66-76",
    "week": 11,
    "due": "2026-11-10",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "866b7d42f8",
@@ -1484,8 +1333,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 11,
-   "due": "2026-11-11",
-   "done": true
+   "due": "2026-11-11"
   },
   {
    "id": "fb4010cfe9",
@@ -1493,8 +1341,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "TA-4 (HTML-2)",
    "week": 11,
-   "due": "2026-11-12",
-   "done": true
+   "due": "2026-11-12"
   },
   {
    "id": "77a1d27e8d",
@@ -1503,8 +1350,7 @@ window.PBP_DATA = {
    "title": "Read Ch 9: Performance Management Systems (pp. 314-322)",
    "week": 11,
    "due": "2026-11-12",
-   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "589019d0e4",
@@ -1513,8 +1359,7 @@ window.PBP_DATA = {
    "title": "Job Ad Targeted Resume Peer Reviews",
    "week": 11,
    "due": "2026-11-12",
-   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "ff2ea868dc",
@@ -1523,8 +1368,7 @@ window.PBP_DATA = {
    "title": "Read Bacon, New Atlantis, pp. 241-255",
    "week": 11,
    "due": "2026-11-12",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "5ab6d8efcf",
@@ -1532,8 +1376,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 10",
    "week": 11,
-   "due": "2026-11-13",
-   "done": true
+   "due": "2026-11-13"
   },
   {
    "id": "bec7339f02",
@@ -1542,8 +1385,7 @@ window.PBP_DATA = {
    "title": "Online Quiz 4 & Fundamentals",
    "week": 11,
    "due": "2026-11-13",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "e043b46fe6",
@@ -1552,8 +1394,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 9",
    "week": 11,
    "due": "2026-11-15",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "ffb2c32e21",
@@ -1561,16 +1402,14 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 12,
-   "due": "2026-11-16",
-   "done": true
+   "due": "2026-11-16"
   },
   {
    "id": "71e3567e47",
    "c": "lab",
    "type": "other",
    "title": "Lab: Addressing Change with Innovation",
-   "week": 12,
-   "done": true
+   "week": 12
   },
   {
    "id": "3c6ac358e3",
@@ -1578,8 +1417,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Ecosystem Structure - Owl Pellets",
    "week": 12,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "c6e38508b1",
@@ -1587,8 +1425,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "TA-5 (HTML-3)",
    "week": 12,
-   "due": "2026-11-17",
-   "done": true
+   "due": "2026-11-17"
   },
   {
    "id": "6d261856a5",
@@ -1597,8 +1434,7 @@ window.PBP_DATA = {
    "title": "Read Ch 9: Who Should Assess Performance? (pp. 322-338)",
    "week": 12,
    "due": "2026-11-17",
-   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "ff0379e1db",
@@ -1607,8 +1443,7 @@ window.PBP_DATA = {
    "title": "Barry-Wehmiller case",
    "week": 12,
    "due": "2026-11-17",
-   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "79b39a9825",
@@ -1617,8 +1452,7 @@ window.PBP_DATA = {
    "title": "Read New Atlantis, pp. 255-268",
    "week": 12,
    "due": "2026-11-17",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "8b604859ee",
@@ -1626,8 +1460,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Healing Earth: Climate Change",
    "week": 12,
-   "due": "2026-11-18",
-   "done": true
+   "due": "2026-11-18"
   },
   {
    "id": "9ad2a51a1c",
@@ -1636,8 +1469,7 @@ window.PBP_DATA = {
    "title": "Case study: Mongolian Herders",
    "week": 12,
    "due": "2026-11-18",
-   "notes": "Due Wednesday.",
-   "done": true
+   "notes": "Due Wednesday."
   },
   {
    "id": "387f4330ab",
@@ -1645,8 +1477,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 12,
-   "due": "2026-11-18",
-   "done": true
+   "due": "2026-11-18"
   },
   {
    "id": "ac7b35abe0",
@@ -1654,8 +1485,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "TA-6 (HTML-4)",
    "week": 12,
-   "due": "2026-11-19",
-   "done": true
+   "due": "2026-11-19"
   },
   {
    "id": "f0481b385c",
@@ -1664,8 +1494,7 @@ window.PBP_DATA = {
    "title": "Read Ch 10: Employee Rights & Employment-at-Will (pp. 355-361)",
    "week": 12,
    "due": "2026-11-19",
-   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "61b5c72962",
@@ -1674,8 +1503,7 @@ window.PBP_DATA = {
    "title": "Group Project Part 5",
    "week": 12,
    "due": "2026-11-19",
-   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "Due at end of class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "a791d85780",
@@ -1684,8 +1512,7 @@ window.PBP_DATA = {
    "title": "Resubmit Job Ad Targeted Resume (optional)",
    "week": 12,
    "due": "2026-11-19",
-   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "9bbdad35da",
@@ -1694,8 +1521,7 @@ window.PBP_DATA = {
    "title": "Read Rousseau, Discourse, pp. 45-56 + notes iii, v, vi, viii",
    "week": 12,
    "due": "2026-11-19",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "75e9033cf4",
@@ -1703,8 +1529,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 11",
    "week": 12,
-   "due": "2026-11-20",
-   "done": true
+   "due": "2026-11-20"
   },
   {
    "id": "c74bee3b68",
@@ -1713,8 +1538,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 10",
    "week": 12,
    "due": "2026-11-22",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "2e7a5a95df",
@@ -1722,8 +1546,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 13,
-   "due": "2026-11-23",
-   "done": true
+   "due": "2026-11-23"
   },
   {
    "id": "60690662d9",
@@ -1731,16 +1554,14 @@ window.PBP_DATA = {
    "type": "other",
    "title": "Hemmingson Greenhouse session",
    "week": 13,
-   "notes": "No regular lab. Attend one session: 11/23 or 11/24.",
-   "done": true
+   "notes": "No regular lab. Attend one session: 11/23 or 11/24."
   },
   {
    "id": "0e71bac2d7",
    "c": "lab",
    "type": "other",
    "title": "Eat sustainably grown food",
-   "week": 13,
-   "done": true
+   "week": 13
   },
   {
    "id": "beb0566e83",
@@ -1749,8 +1570,7 @@ window.PBP_DATA = {
    "title": "Read Ch 11 (pp. 395-400) + Ch 12 (pp. 436-442)",
    "week": 13,
    "due": "2026-11-24",
-   "notes": "Online class day. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "Online class day. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "d4adaf582a",
@@ -1759,8 +1579,7 @@ window.PBP_DATA = {
    "title": "Read Discourse, pp. 56-69 + notes x, xii, xv",
    "week": 13,
    "due": "2026-11-24",
-   "notes": "Short reading quiz at the start of class. Class still meets before Thanksgiving.",
-   "done": true
+   "notes": "Short reading quiz at the start of class. Class still meets before Thanksgiving."
   },
   {
    "id": "6e75b8b647",
@@ -1768,8 +1587,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 13,
-   "due": "2026-11-25",
-   "done": true
+   "due": "2026-11-25"
   },
   {
    "id": "a307816ca5",
@@ -1777,16 +1595,14 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 14,
-   "due": "2026-11-30",
-   "done": true
+   "due": "2026-11-30"
   },
   {
    "id": "329ec4ab53",
    "c": "lab",
    "type": "other",
    "title": "Lab: Sustainable Agriculture Reflection/Summary",
-   "week": 14,
-   "done": true
+   "week": 14
   },
   {
    "id": "ef221a0e1c",
@@ -1794,8 +1610,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "Addressing Change with Innovation",
    "week": 14,
-   "notes": "Due at the start of your lab.",
-   "done": true
+   "notes": "Due at the start of your lab."
   },
   {
    "id": "7b353f58a5",
@@ -1803,8 +1618,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 8: Cybersecurity, Privacy, and Risk Management",
    "week": 14,
-   "due": "2026-12-01",
-   "done": true
+   "due": "2026-12-01"
   },
   {
    "id": "8cd9badd2c",
@@ -1812,8 +1626,7 @@ window.PBP_DATA = {
    "type": "quiz",
    "title": "Chapter 8 quiz",
    "week": 14,
-   "due": "2026-12-01",
-   "done": true
+   "due": "2026-12-01"
   },
   {
    "id": "3ab368ba68",
@@ -1821,8 +1634,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "TA-7 (HTML-5)",
    "week": 14,
-   "due": "2026-12-01",
-   "done": true
+   "due": "2026-12-01"
   },
   {
    "id": "3c71a0cf66",
@@ -1831,8 +1643,7 @@ window.PBP_DATA = {
    "title": "Compensation Kahoot",
    "week": 14,
    "due": "2026-12-01",
-   "notes": "Due before class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "done": true
+   "notes": "Due before class. From Nov 5 on, Canvas says to use the updated schedule. Double-check this date."
   },
   {
    "id": "701a77ccc1",
@@ -1841,8 +1652,7 @@ window.PBP_DATA = {
    "title": "Read Discourse, pp. 69-80 + note xvi",
    "week": 14,
    "due": "2026-12-01",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "7117ef0467",
@@ -1850,8 +1660,7 @@ window.PBP_DATA = {
    "type": "reading",
    "title": "Read Ch 12",
    "week": 14,
-   "due": "2026-12-02",
-   "done": true
+   "due": "2026-12-02"
   },
   {
    "id": "86aeca8581",
@@ -1859,8 +1668,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Justice for Fraud Victims (12:30)",
    "week": 14,
-   "due": "2026-12-02",
-   "done": true
+   "due": "2026-12-02"
   },
   {
    "id": "f7897153f0",
@@ -1868,8 +1676,7 @@ window.PBP_DATA = {
    "type": "assignment",
    "title": "CA-7",
    "week": 14,
-   "due": "2026-12-03",
-   "done": true
+   "due": "2026-12-03"
   },
   {
    "id": "74e908ee28",
@@ -1879,8 +1686,7 @@ window.PBP_DATA = {
    "week": 14,
    "due": "2026-12-03",
    "notes": "From Nov 5 on, Canvas says to use the updated schedule. Double-check this date.",
-   "high": true,
-   "done": true
+   "high": true
   },
   {
    "id": "4f21dbfe5a",
@@ -1889,8 +1695,7 @@ window.PBP_DATA = {
    "title": "Read Discourse, pp. 80-92 (finish)",
    "week": 14,
    "due": "2026-12-03",
-   "notes": "Short reading quiz at the start of class.",
-   "done": true
+   "notes": "Short reading quiz at the start of class."
   },
   {
    "id": "0148c7f2b8",
@@ -1899,8 +1704,7 @@ window.PBP_DATA = {
    "title": "Online Quiz 5 & Fundamentals",
    "week": 14,
    "due": "2026-12-04",
-   "notes": "Due Fri 9:05 am.",
-   "done": true
+   "notes": "Due Fri 9:05 am."
   },
   {
    "id": "2188bac1e2",
@@ -1909,8 +1713,7 @@ window.PBP_DATA = {
    "title": "Connect homework: Ch 11 & 12",
    "week": 14,
    "due": "2026-12-06",
-   "notes": "Due 11:00 pm. No late homework accepted.",
-   "done": true
+   "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
    "id": "573464d349",
@@ -1918,8 +1721,7 @@ window.PBP_DATA = {
    "type": "meeting",
    "title": "Monday meeting (3:30-5:30)",
    "week": 15,
-   "due": "2026-12-07",
-   "done": true
+   "due": "2026-12-07"
   },
   {
    "id": "0b20386abd",

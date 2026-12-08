@@ -38,8 +38,8 @@
     }
     return frames[frames.length - 1][1];
   }
-  const SKY_TOP = [[0, '#c9a3e8'], [0.18, '#f6b8d8'], [0.45, '#a9d2f5'], [0.65, '#d9b3f0'], [0.78, '#9a6cc8'], [0.9, '#4a2a6e'], [1, '#22123d']];
-  const SKY_BOT = [[0, '#ffc6d9'], [0.18, '#ffe9f2'], [0.45, '#fde4f3'], [0.65, '#ffd3e2'], [0.78, '#ff9bb8'], [0.9, '#b0619f'], [1, '#4b2763']];
+  const SKY_TOP = [[0, '#ffb3cc'], [0.18, '#ffc7dc'], [0.45, '#a9d2f5'], [0.65, '#ffbfd3'], [0.78, '#ff8fa8'], [0.9, '#6b2a45'], [1, '#151b36']];
+  const SKY_BOT = [[0, '#ffc6d9'], [0.18, '#ffe9f2'], [0.45, '#fde4f3'], [0.65, '#ffd3e2'], [0.78, '#ff9bb8'], [0.9, '#e07a92'], [1, '#3d2a3c']];
   const NIGHT = [[0, 0.06], [0.15, 0], [0.62, 0], [0.78, 0.1], [0.9, 0.3], [1, 0.42]];
   const tOf = (i, weeks) => (weeks > 1 ? i / (weeks - 1) : 0.5);
 
@@ -126,9 +126,9 @@
         for (let x = 128; x <= 290; x += 18) b += `<rect x="${f(x - 2)}" y="${f(gy(x) - 22)}" width="4" height="25" fill="#f3ead8" stroke="#bfae8f" stroke-width=".6"/>`;
         b += `<path d="${linePath((x) => gy(x) - 17, 128, 290, 6)}" stroke="#f3ead8" stroke-width="3" fill="none"/>`;
         b += `<path d="${linePath((x) => gy(x) - 8, 128, 290, 6)}" stroke="#f3ead8" stroke-width="3" fill="none"/>`;
-        b += flowers(r, gy, 46, 0, 400, ['#ff6fa8', '#ffd1e6', '#ffffff', '#c39bff', '#ff94c2']);
+        b += flowers(r, gy, 46, 0, 400, ['#ff6fa8', '#ffd1e6', '#ffffff', '#ffd166', '#ff94c2']);
         for (const [x, y] of [[180, 150], [240, 132]]) {
-          b += `<g transform="translate(${x},${y})"><ellipse cx="-4" cy="0" rx="4" ry="6" fill="#c39bff" transform="rotate(-25)"/><ellipse cx="4" cy="0" rx="4" ry="6" fill="#c39bff" transform="rotate(25)"/><rect x="-0.6" y="-5" width="1.2" height="9" fill="#333"/>` +
+          b += `<g transform="translate(${x},${y})"><ellipse cx="-4" cy="0" rx="4" ry="6" fill="#ffd166" transform="rotate(-25)"/><ellipse cx="4" cy="0" rx="4" ry="6" fill="#ffd166" transform="rotate(25)"/><rect x="-0.6" y="-5" width="1.2" height="9" fill="#333"/>` +
             `<animateTransform attributeName="transform" type="translate" values="${x},${y};${x + 6},${y - 5};${x},${y}" dur="4s" repeatCount="indefinite"/></g>`;
         }
         return { base: b, glow: '' };
@@ -162,7 +162,7 @@
           b += `<rect x="270" y="${f(yy)}" width="100" height="7" rx="3" fill="#8a5a3b"/>`;
           for (let i = 0; i < 7; i++) b += `<circle cx="${f(276 + i * 14)}" cy="${f(yy - 1)}" r="3.4" fill="${row === 1 ? '#ff5c8a' : '#ff9cc2'}"/>`;
         }
-        b += `<rect x="252" y="${f(gy(252) - 20)}" width="3" height="22" fill="#6b4a2f"/><rect x="246" y="${f(gy(252) - 28)}" width="15" height="10" rx="3" fill="#c39bff"/>`;
+        b += `<rect x="252" y="${f(gy(252) - 20)}" width="3" height="22" fill="#6b4a2f"/><rect x="246" y="${f(gy(252) - 28)}" width="15" height="10" rx="3" fill="#ff8fab"/>`;
         return { base: b, glow: h.g };
       },
     },
@@ -210,7 +210,7 @@
           `<line x1="${f(x - 12 * s)}" y1="${f(y + 15 * s)}" x2="${f(x - 5 * s)}" y2="${f(y + 31 * s)}" stroke="#5a3a22" stroke-width=".8"/>` +
           `<line x1="${f(x + 12 * s)}" y1="${f(y + 15 * s)}" x2="${f(x + 5 * s)}" y2="${f(y + 31 * s)}" stroke="#5a3a22" stroke-width=".8"/>` +
           `<rect x="${f(x - 6 * s)}" y="${f(y + 31 * s)}" width="${f(12 * s)}" height="${f(8 * s)}" fill="#8a5a3b"/></g>`;
-        b += balloon(110, 95, 1.3, '#ff4f9a', '#ffd1e6', 5) + balloon(225, 60, 1, '#b388ff', '#ffffff', 6.5) + balloon(310, 135, 0.8, '#ff8fb8', '#fff2a8', 4.5);
+        b += balloon(110, 95, 1.3, '#ff4f9a', '#ffd1e6', 5) + balloon(225, 60, 1, '#7fd1e8', '#ffffff', 6.5) + balloon(310, 135, 0.8, '#ff8fb8', '#fff2a8', 4.5);
         for (let i = 0; i < 6; i++) { const x = 20 + i * 70 + r() * 20; b += bush(x, gy(x) + 4, 1 + r() * 0.4, '#f7a8c8'); }
         b += flowers(r, gy, 20, 0, 400, ['#ff6fa8', '#ffffff']);
         return { base: b, glow: '' };
@@ -220,8 +220,8 @@
       name: 'Fairy Falls',
       draw({ r, gy }) {
         const top = gy(300) - 105;
-        let b = `<polygon points="215,${f(gy(215) + 2)} 245,${f(top + 8)} 268,${f(top)} 360,${f(top - 6)} 380,${f(top + 30)} 398,${f(gy(398) + 2)}" fill="#c7a9d9"/>`;
-        for (let i = 1; i < 5; i++) b += `<line x1="${f(250 + i * 4)}" y1="${f(top + i * 20)}" x2="${f(385 - i * 2)}" y2="${f(top + i * 20 + 4)}" stroke="#b393c9" stroke-width="2"/>`;
+        let b = `<polygon points="215,${f(gy(215) + 2)} 245,${f(top + 8)} 268,${f(top)} 360,${f(top - 6)} 380,${f(top + 30)} 398,${f(gy(398) + 2)}" fill="#e7c6cf"/>`;
+        for (let i = 1; i < 5; i++) b += `<line x1="${f(250 + i * 4)}" y1="${f(top + i * 20)}" x2="${f(385 - i * 2)}" y2="${f(top + i * 20 + 4)}" stroke="#d9a9b8" stroke-width="2"/>`;
         b += pine(300, top, 0.7, '#2f6b45') + pine(335, top - 4, 0.85, '#367a4d');
         b += `<rect x="256" y="${f(top + 2)}" width="22" height="${f(gy(266) - top + 6)}" fill="#a8dcf5"/>`;
         for (let i = 0; i < 4; i++) {
@@ -285,7 +285,7 @@
         b += `<rect x="176" y="${f(y - 92)}" width="48" height="96" fill="#ffd1e3"/>`;
         for (let x = 176; x < 224; x += 10) b += `<rect x="${x}" y="${f(y - 100)}" width="6" height="9" fill="#ffd1e3"/>`;
         for (const tx of [112, 268]) {
-          b += `<rect x="${tx}" y="${f(y - 74)}" width="22" height="78" fill="#ffc2da"/><polygon points="${tx - 3},${f(y - 74)} ${tx + 25},${f(y - 74)} ${tx + 11},${f(y - 100)}" fill="#c39bff"/>`;
+          b += `<rect x="${tx}" y="${f(y - 74)}" width="22" height="78" fill="#ffc2da"/><polygon points="${tx - 3},${f(y - 74)} ${tx + 25},${f(y - 74)} ${tx + 11},${f(y - 100)}" fill="#ff8fb8"/>`;
           b += `<line x1="${tx + 11}" y1="${f(y - 100)}" x2="${tx + 11}" y2="${f(y - 116)}" stroke="#555"/><polygon points="${tx + 11},${f(y - 116)} ${tx + 25},${f(y - 112)} ${tx + 11},${f(y - 108)}" fill="#ff4f9a"><animate attributeName="points" values="${tx + 11},${f(y - 116)} ${tx + 25},${f(y - 112)} ${tx + 11},${f(y - 108)};${tx + 11},${f(y - 116)} ${tx + 23},${f(y - 110)} ${tx + 11},${f(y - 108)};${tx + 11},${f(y - 116)} ${tx + 25},${f(y - 112)} ${tx + 11},${f(y - 108)}" dur="1.6s" repeatCount="indefinite"/></polygon>`;
         }
         b += `<path d="M188 ${f(y + 4)} L188 ${f(y - 16)} Q 200 ${f(y - 30)} 212 ${f(y - 16)} L212 ${f(y + 4)} Z" fill="#6b4a2f"/>`;
@@ -302,7 +302,7 @@
       draw({ gy, n }) {
         let b = `<path d="${linePath((x) => gy(x) + 16, 0, 400, 8)}" stroke="#ffd6e7" stroke-width="12" fill="none"/>`;
         let g = '';
-        const homes = [[14, 70, 52, '#ffe0ec', '#ff6fa8'], [104, 60, 66, '#efe2ff', '#a35cf0'], [194, 78, 48, '#fff4d6', '#ff8fb8'], [300, 66, 58, '#ffd6e7', '#d6337a']];
+        const homes = [[14, 70, 52, '#ffe0ec', '#ff6fa8'], [104, 60, 66, '#e6f6ff', '#ff7a8a'], [194, 78, 48, '#fff4d6', '#ff8fb8'], [300, 66, 58, '#ffd6e7', '#d6337a']];
         for (const [x, w, h, wall, roof] of homes) { const r = house(x, gy(x + w / 2) + 2, w, h, wall, roof, n); b += r.b; g += r.g; }
         for (const lx of [90, 182, 288, 385]) {
           const ly = gy(lx) + 24;
@@ -334,7 +334,7 @@
       draw({ gy, n }) {
         let b = `<ellipse cx="230" cy="${f(gy(230) + 8)}" rx="150" ry="24" fill="#a8dbb4"/>`;
         const x = 230, y = gy(230) - 12;
-        b += `<rect x="${x - 40}" y="${f(y - 40)}" width="80" height="44" fill="#e8e4dc"/><path d="M${x - 44} ${f(y - 40)} A 44 40 0 0 1 ${x + 44} ${f(y - 40)} Z" fill="#e6c9f5"/>`;
+        b += `<rect x="${x - 40}" y="${f(y - 40)}" width="80" height="44" fill="#e8e4dc"/><path d="M${x - 44} ${f(y - 40)} A 44 40 0 0 1 ${x + 44} ${f(y - 40)} Z" fill="#ffd6e3"/>`;
         b += `<path d="M${x - 6} ${f(y - 78)} L${x + 6} ${f(y - 78)} L${x + 6} ${f(y - 40)} L${x - 6} ${f(y - 40)} Z" fill="#3a3f52"/>`;
         b += `<rect x="${x - 3}" y="${f(y - 104)}" width="8" height="34" rx="2" fill="#6d7384" transform="rotate(30 ${x} ${f(y - 72)})"/>`;
         b += `<rect x="${x - 8}" y="${f(y - 16)}" width="16" height="20" rx="2" fill="#5a4e6b"/>`;
@@ -363,7 +363,7 @@
           o += `<circle cx="${x + 10}" cy="${f(y)}" r="5" fill="#333"/><circle cx="${x + w - 10}" cy="${f(y)}" r="5" fill="#333"/>`;
           return o;
         };
-        b += car(130, 62, '#b388ff') + car(196, 62, '#ff8fb8');
+        b += car(130, 62, '#7fd1e8') + car(196, 62, '#ff8fb8');
         b += `<rect x="262" y="${f(y - 26)}" width="64" height="22" rx="4" fill="#ff4f9a"/><rect x="262" y="${f(y - 46)}" width="26" height="22" fill="#d6337a"/><rect x="304" y="${f(y - 42)}" width="10" height="16" fill="#333"/><polygon points="326,${f(y - 4)} 340,${f(y + 2)} 326,${f(y + 2)}" fill="#444"/>`;
         b += `<circle cx="276" cy="${f(y)}" r="7" fill="#333"/><circle cx="296" cy="${f(y)}" r="7" fill="#333"/><circle cx="316" cy="${f(y)}" r="7" fill="#333"/>`;
         for (let i = 0; i < 4; i++) b += `<circle cx="${f(309 - i * 14)}" cy="${f(y - 54 - i * 8)}" r="${f(6 + i * 3)}" fill="#ffffff" opacity="${f(0.7 - i * 0.14)}"/>`;
@@ -379,7 +379,7 @@
       let x = 0;
       while (x < 400) {
         const w = 26 + r() * 30, h = 40 + r() * 70, y = gy(x + w / 2) + 6;
-        const c = ['#4a2a63', '#5a3375', '#3d2154'][Math.floor(r() * 3)];
+        const c = ['#2b2f4a', '#363b5c', '#23263f'][Math.floor(r() * 3)];
         b += `<rect x="${f(x)}" y="${f(y - h)}" width="${f(w)}" height="${f(h + 10)}" fill="${c}"/>`;
         for (let wy = y - h + 8; wy < y - 6; wy += 11) for (let wx = x + 5; wx < x + w - 6; wx += 9) if (r() < 0.45) g += `<rect x="${f(wx)}" y="${f(wy)}" width="4" height="5" fill="#ffd66b" opacity="${f(0.4 + 0.6 * n)}"/>`;
         x += w + 2;
@@ -389,7 +389,7 @@
         for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; o += `<line x1="${f(cx + Math.cos(a) * rad * 0.25)}" y1="${f(cy + Math.sin(a) * rad * 0.25)}" x2="${f(cx + Math.cos(a) * rad)}" y2="${f(cy + Math.sin(a) * rad)}" stroke="${c}" stroke-width="2" stroke-linecap="round"/><circle cx="${f(cx + Math.cos(a) * rad * 1.12)}" cy="${f(cy + Math.sin(a) * rad * 1.12)}" r="1.6" fill="${c}"/>`; }
         return o + '</g>';
       };
-      g += burst(90, 60, 30, '#ff6fa8', 0) + burst(210, 42, 38, '#ffd166', 0.8) + burst(320, 70, 28, '#d7a6ff', 1.6) + burst(150, 100, 20, '#ffb3d1', 2.2) + burst(370, 34, 18, '#ffffff', 1.2);
+      g += burst(90, 60, 30, '#ff6fa8', 0) + burst(210, 42, 38, '#ffd166', 0.8) + burst(320, 70, 28, '#7fd1e8', 1.6) + burst(150, 100, 20, '#ffb3d1', 2.2) + burst(370, 34, 18, '#ffffff', 1.2);
       return { base: b, glow: g };
     },
   };
@@ -436,8 +436,8 @@
     const hg = (name, fn) => `<linearGradient id="${id}${name}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${total}" y2="0">${stops(fn)}</linearGradient>`;
     let defs = hg('top', (t) => `stop-color="${keyframe(SKY_TOP, t)}"`) +
       hg('bot', (t) => `stop-color="${keyframe(SKY_BOT, t)}"`) +
-      hg('mnt', (t) => `stop-color="${mix(keyframe(SKY_BOT, t), '#b48ad6', 0.5)}"`) +
-      hg('ngt', (t) => `stop-color="#2a1240" stop-opacity="${keyframe(NIGHT, t).toFixed(3)}"`) +
+      hg('mnt', (t) => `stop-color="${mix(keyframe(SKY_BOT, t), '#e8a5bd', 0.5)}"`) +
+      hg('ngt', (t) => `stop-color="#141a33" stop-opacity="${keyframe(NIGHT, t).toFixed(3)}"`) +
       `<linearGradient id="${id}vf" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="190"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>` +
       `<mask id="${id}vm" maskUnits="userSpaceOnUse" x="${x0}" y="0" width="${wv}" height="${H}"><rect x="${x0}" y="0" width="${wv}" height="${H}" fill="url(#${id}vf)"/></mask>` +
       `<radialGradient id="${id}sun"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>`;

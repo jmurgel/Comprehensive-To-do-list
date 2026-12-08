@@ -14,10 +14,10 @@ TODAY = date(2026, 12, 8)
 COURSES = [
     ("bmis", "BMIS 235", "#ff4f9a", "Management Information Systems"),
     ("acct", "ACCT 260", "#2bb3a3", "Principles of Accounting I"),
-    ("mgmt", "MGMT 350", "#a35cf0", "Human Resource Management"),
+    ("mgmt", "MGMT 350", "#3fa7d6", "Human Resource Management"),
     ("biol", "BIOL 104", "#ff8a3d", "Human Ecology"),
     ("lab", "BIOL 104L", "#e0a400", "Human Ecology Lab"),
-    ("phil", "PHIL 201", "#5b7cff", "Philosophy of Human Nature"),
+    ("phil", "PHIL 201", "#7cb342", "Philosophy of Human Nature"),
     ("club", "Activities", "#d6337a", "Meetings & clubs"),
 ]
 
@@ -267,11 +267,10 @@ for k, t in enumerate(sorted(tasks, key=lambda t: (sort_day(t), t["course"]))):
         item["notes"] = t["notes"]
     if t["priority"] == "high":
         item["high"] = True
-    if done:
-        item["done"] = True
     out.append(item)
 
 data = {
+    "version": 2,
     "semester": {"name": "Fall 2026", "start": START.isoformat(), "weeks": WEEKS},
     "courses": [{"id": k, "name": n, "color": c, "full": f} for k, n, c, f in COURSES],
     "tasks": out,

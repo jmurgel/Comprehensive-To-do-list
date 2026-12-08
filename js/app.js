@@ -43,6 +43,13 @@
   let saved = { done: {}, custom: [], hidden: [], reflections: {} };
   try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) saved = Object.assign(saved, s); } catch (e) { /* fresh start */ }
   const persist = () => localStorage.setItem(STORE, JSON.stringify(saved));
+  // When the built-in coursework is reset (new data version), clear old check-marks
+  // but keep added tasks and weekly reflections.
+  if ((saved.dataVersion || 1) !== (DATA.version || 1)) {
+    saved.done = {};
+    saved.dataVersion = DATA.version || 1;
+    persist();
+  }
 
   function allTasks() {
     const hidden = new Set(saved.hidden);
@@ -281,7 +288,7 @@
       s.className = 'confetti';
       s.textContent = ['♥', '✿', '★', '♥'][k % 4];
       s.style.left = Math.random() * 100 + 'vw';
-      s.style.color = ['#ff4f9a', '#ff9cc2', '#b388ff', '#ffd166'][k % 4];
+      s.style.color = ['#ff4f9a', '#ff9cc2', '#ff7a8a', '#ffd166'][k % 4];
       s.style.fontSize = 14 + Math.random() * 18 + 'px';
       s.style.animationDelay = Math.random() * 0.7 + 's';
       s.style.animationDuration = 2 + Math.random() * 1.6 + 's';
