@@ -350,7 +350,8 @@
     draftCourses = state ? state.courses.map((c) => Object.assign({}, c)) : [];
     $('setupHeading').textContent = first ? 'Welcome to Piece by Piece' : 'Settings';
     $('setupIntro').hidden = !first;
-    $('dataTools').hidden = !state;
+    $('btnExport').hidden = !state;
+    $('btnReset').hidden = !state;
     $('setupCancel').hidden = first;
     $('sName').value = sem.name; $('sStart').value = sem.start; $('sWeeks').value = sem.weeks;
     renderCourseEditor();
