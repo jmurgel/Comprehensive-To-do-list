@@ -11,6 +11,7 @@
     project: 'Project',
     reading: 'Reading',
     study: 'Study session',
+    meeting: 'Meeting',
     other: 'Other',
   };
   const COLORS = ['#5b5bd6', '#e0569b', '#1f9e89', '#e08a00', '#3b82c4', '#8a5cd1', '#c2553a', '#4c9a2a'];
