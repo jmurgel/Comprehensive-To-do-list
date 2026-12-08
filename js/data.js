@@ -109,14 +109,6 @@ window.PBP_DATA = {
    "due": "2026-09-02"
   },
   {
-   "id": "bf73adc571",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 1,
-   "due": "2026-09-02"
-  },
-  {
    "id": "bf9efa647f",
    "c": "bmis",
    "type": "reading",
@@ -234,14 +226,6 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
-   "id": "40eb181a54",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 2,
-   "due": "2026-09-09"
-  },
-  {
    "id": "86313207c5",
    "c": "bmis",
    "type": "assignment",
@@ -349,14 +333,6 @@ window.PBP_DATA = {
    "week": 3,
    "due": "2026-09-16",
    "notes": "Due Wednesday."
-  },
-  {
-   "id": "76d92baf32",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 3,
-   "due": "2026-09-16"
   },
   {
    "id": "45f04a7ace",
@@ -508,14 +484,6 @@ window.PBP_DATA = {
    "due": "2026-09-23"
   },
   {
-   "id": "e9133c539e",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 4,
-   "due": "2026-09-23"
-  },
-  {
    "id": "959059e4c6",
    "c": "bmis",
    "type": "assignment",
@@ -640,14 +608,6 @@ window.PBP_DATA = {
    "due": "2026-09-29",
    "notes": "Review sheet on workbook p. 90.",
    "high": true
-  },
-  {
-   "id": "8f9c26ad8e",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 5,
-   "due": "2026-09-30"
   },
   {
    "id": "ac691459e4",
@@ -778,14 +738,6 @@ window.PBP_DATA = {
    "notes": "Due Wednesday."
   },
   {
-   "id": "795328c2af",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 6,
-   "due": "2026-10-07"
-  },
-  {
    "id": "bf41946759",
    "c": "phil",
    "type": "reading",
@@ -867,14 +819,6 @@ window.PBP_DATA = {
    "week": 7,
    "due": "2026-10-13",
    "notes": "Short reading quiz at the start of class."
-  },
-  {
-   "id": "61c971f9a2",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 7,
-   "due": "2026-10-14"
   },
   {
    "id": "98c0136334",
@@ -1011,14 +955,6 @@ window.PBP_DATA = {
    "high": true
   },
   {
-   "id": "1bf9fd3926",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 8,
-   "due": "2026-10-21"
-  },
-  {
    "id": "e63eb7a200",
    "c": "mgmt",
    "type": "reading",
@@ -1125,14 +1061,6 @@ window.PBP_DATA = {
    "week": 9,
    "due": "2026-10-27",
    "notes": "Short reading quiz at the start of class."
-  },
-  {
-   "id": "08e1820a32",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 9,
-   "due": "2026-10-28"
   },
   {
    "id": "f6a1237643",
@@ -1249,14 +1177,6 @@ window.PBP_DATA = {
    "c": "biol",
    "type": "reading",
    "title": "Read Healing Earth: Energy + Food",
-   "week": 10,
-   "due": "2026-11-04"
-  },
-  {
-   "id": "7f13652799",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
    "week": 10,
    "due": "2026-11-04"
   },
@@ -1408,14 +1328,6 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
-   "id": "5cb524d5ff",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 11,
-   "due": "2026-11-11"
-  },
-  {
    "id": "fb4010cfe9",
    "c": "bmis",
    "type": "assignment",
@@ -1560,14 +1472,6 @@ window.PBP_DATA = {
    "notes": "Due Wednesday."
   },
   {
-   "id": "bc163e7426",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 12,
-   "due": "2026-11-18"
-  },
-  {
    "id": "ac7b35abe0",
    "c": "bmis",
    "type": "assignment",
@@ -1678,14 +1582,6 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class. Class still meets before Thanksgiving."
   },
   {
-   "id": "b69e6b7d61",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 13,
-   "due": "2026-11-25"
-  },
-  {
    "id": "cb7ebca55a",
    "c": "club",
    "type": "meeting",
@@ -1763,14 +1659,6 @@ window.PBP_DATA = {
    "c": "acct",
    "type": "reading",
    "title": "Read Ch 12",
-   "week": 14,
-   "due": "2026-12-02"
-  },
-  {
-   "id": "07b8f1abf9",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
    "week": 14,
    "due": "2026-12-02"
   },
@@ -1920,14 +1808,6 @@ window.PBP_DATA = {
    "notes": "Presentations are Dec 9 and Dec 11. Move this to your day."
   },
   {
-   "id": "64ed68fa8b",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 15,
-   "due": "2026-12-09"
-  },
-  {
    "id": "1254d06405",
    "c": "bmis",
    "type": "assignment",
@@ -2044,14 +1924,6 @@ window.PBP_DATA = {
    "week": 16,
    "due": "2026-12-16",
    "high": true
-  },
-  {
-   "id": "68c5145c6e",
-   "c": "club",
-   "type": "meeting",
-   "title": "JFVP meeting (12:30-2:30)",
-   "week": 16,
-   "due": "2026-12-16"
   },
   {
    "id": "06480e0600",

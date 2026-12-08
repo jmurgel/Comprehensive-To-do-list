@@ -234,7 +234,6 @@ for w, t, title, notes in L:
 for w in range(1, WEEKS + 1):
     mon = START + timedelta(days=(w - 1) * 7)
     add("club", mon, "meeting", "JFVP meeting (3:30-5:30)")
-    add("club", mon + timedelta(days=2), "meeting", "JFVP meeting (12:30-2:30)")
     add("club", mon + timedelta(days=4), "meeting", "JFVP meeting (12:30-2:30)")
 
 # ---------------- build data.js ----------------

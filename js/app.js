@@ -38,7 +38,7 @@
     { name: 'Financial Accounting', short: 'ACCT 260', c: 'acct', days: [1, 3, 5], start: '10:10', end: '11:00' },
     { name: 'Business Management Information Systems', short: 'BMIS 235', c: 'bmis', days: [2, 4], start: '11:00', end: '12:15' },
     { name: 'Human Ecology Lab', short: 'BIOL 104L', c: 'lab', days: [1], start: '12:35', end: '15:05' },
-    { name: 'JFVP meeting', short: 'Justice for Fraud Victims', c: 'club', days: [3, 5], start: '12:30', end: '14:30', meeting: true },
+    { name: 'JFVP meeting', short: 'Justice for Fraud Victims', c: 'club', days: [5], start: '12:30', end: '14:30', meeting: true },
     { name: 'JFVP meeting', short: 'Justice for Fraud Victims', c: 'club', days: [1], start: '15:30', end: '17:30', meeting: true },
     { name: 'Justice for Fraud Victims class', short: 'JFVP', c: 'jfvp', color: '#d6246e', days: [2, 4], start: '17:05', end: '18:20' },
   ];
