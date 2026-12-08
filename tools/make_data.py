@@ -10,6 +10,8 @@ from datetime import date, timedelta
 START = date(2026, 8, 31)  # Monday of week 1 (classes start Tue Sep 1)
 WEEKS = 16                 # week 16 = finals week, Dec 14-20
 TODAY = date(2026, 12, 8)
+# Built-in tasks in weeks before this one start checked off (Jordan asked for this on Dec 8).
+DONE_BEFORE_WEEK = 15
 
 COURSES = [
     ("bmis", "BMIS 235", "#ff3d8b", "Management Information Systems"),
@@ -267,10 +269,12 @@ for k, t in enumerate(sorted(tasks, key=lambda t: (sort_day(t), t["course"]))):
         item["notes"] = t["notes"]
     if t["priority"] == "high":
         item["high"] = True
+    if wk < DONE_BEFORE_WEEK:
+        item["done"] = True
     out.append(item)
 
 data = {
-    "version": 2,
+    "version": 3,
     "semester": {"name": "Fall 2026", "start": START.isoformat(), "weeks": WEEKS},
     "courses": [{"id": k, "name": n, "color": c, "full": f} for k, n, c, f in COURSES],
     "tasks": out,

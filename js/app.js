@@ -68,7 +68,12 @@
   let saved = { done: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [], font: 'clean' };
   try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) saved = Object.assign(saved, s); } catch (e) { /* fresh start */ }
   const persist = () => localStorage.setItem(STORE, JSON.stringify(saved));
-  if ((saved.dataVersion || 1) !== (DATA.version || 1)) { saved.done = {}; saved.dataVersion = DATA.version || 1; persist(); }
+  if ((saved.dataVersion || 1) !== (DATA.version || 1)) {
+    // Version 3 pre-checks earlier weeks: keep Jordan's own marks for everything else.
+    if (saved.dataVersion === 2 && DATA.version === 3) DATA.tasks.forEach((t) => { if (t.done) delete saved.done[t.id]; });
+    else saved.done = {};
+    saved.dataVersion = DATA.version || 1; persist();
+  }
 
   const classes = () => DATA.courses.filter((c) => c.id !== 'club').concat(saved.classes);
   const areas = () => classes().concat([DATA.courses.find((c) => c.id === 'club')].filter(Boolean), LIFE);
