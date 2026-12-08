@@ -103,13 +103,14 @@
   }
 
   // ---------- routing ----------
-  const ui = { view: 'home', week: currentWeek(), hideDone: false, show: 'all', flash: null };
+  const ui = { view: 'home', week: currentWeek(), hideDone: false, show: 'all', flash: null, preview: null };
   function readHash() {
     const h = location.hash;
     const m = h.match(/^#week-(\d+)$/);
     if (m) { ui.view = 'week'; ui.week = clampWeek(Number(m[1])); }
     else if (h === '#goals') ui.view = 'goals';
     else if (h === '#schedule') ui.view = 'schedule';
+    else if (h === '#import') ui.view = 'import';
     else ui.view = 'home';
   }
   function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
@@ -124,11 +125,12 @@
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === ui.view));
     $('weekTabs').hidden = !(ui.view === 'home' || ui.view === 'week');
     if (!$('weekTabs').hidden) renderWeekTabs();
-    for (const v of ['home', 'week', 'schedule', 'goals']) $(v + 'View').hidden = ui.view !== v;
+    for (const v of ['home', 'week', 'schedule', 'goals', 'import']) $(v + 'View').hidden = ui.view !== v;
     if (ui.view === 'home') renderHome();
     else if (ui.view === 'schedule') renderSchedule();
     else if (ui.view === 'week') renderWeek();
-    else renderGoals();
+    else if (ui.view === 'goals') renderGoals();
+    else renderImport();
   }
 
   function renderWeekTabs() {
@@ -340,6 +342,63 @@
   }
   const findGoal = (id) => saved.goals.find((g) => g.id === id);
 
+  // ---------- smart paste ----------
+  function renderImport() {
+    const sel = $('pasteClass'), keep = sel.value;
+    sel.innerHTML = classes().map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('') + '<option value="__new">+ A new class…</option>';
+    if (keep && [...sel.options].some((o) => o.value === keep)) sel.value = keep;
+    $('newClassBox').hidden = sel.value !== '__new';
+    renderPreview();
+  }
+  function renderPreview() {
+    const p = ui.preview;
+    $('previewCard').hidden = !p;
+    if (!p) return;
+    const n = p.filter((r) => r.include).length;
+    $('previewTitle').textContent = `Found ${p.length} line${p.length === 1 ? '' : 's'} · ${n} selected`;
+    $('btnImport').textContent = `Add ${n} task${n === 1 ? '' : 's'} to my planner`;
+    $('btnImport').disabled = !n;
+    $('previewTable').innerHTML = '<thead><tr><th>Add</th><th>Task</th><th>Type</th><th>Date</th><th>Week</th></tr></thead><tbody>' +
+      p.map((r, k) => {
+        const w = r.date ? rawWeekOf(parseD(r.date)) : null;
+        const wk = !r.date ? '<span class="muted">this week</span>' : w < 1 || w > WEEKS ? '<span class="warn">outside semester</span>' : `Week ${w}`;
+        return `<tr class="${r.include ? '' : 'off'}"><td><input type="checkbox" data-pv="${k}" data-f="include" ${r.include ? 'checked' : ''} aria-label="Include"></td>` +
+          `<td><input data-pv="${k}" data-f="title" value="${esc(r.title)}" aria-label="Task"></td>` +
+          `<td><select data-pv="${k}" data-f="type" aria-label="Type">${Object.entries(TYPES).map(([v, l]) => `<option value="${v}" ${v === r.type ? 'selected' : ''}>${l}</option>`).join('')}</select></td>` +
+          `<td><input type="date" data-pv="${k}" data-f="date" value="${r.date || ''}" aria-label="Date"></td><td>${wk}</td></tr>`;
+      }).join('') + '</tbody>';
+  }
+  function parsePaste() {
+    const text = $('pasteBox').value;
+    if (!text.trim()) { toast('Paste a schedule first.'); return; }
+    ui.preview = window.SmartPaste.parse(text, { year: START.getFullYear(), startMonth: START.getMonth() + 1 });
+    if (!ui.preview.length) { ui.preview = null; toast('I couldn\'t find any tasks in that. Try copying the schedule table.'); }
+    renderPreview();
+    if (ui.preview) $('previewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function importPreview() {
+    let cid = $('pasteClass').value;
+    if (cid === '__new') {
+      const name = $('newClassName').value.trim();
+      if (!name) { toast('Give the new class a name first.'); $('newClassName').focus(); return; }
+      cid = uid('class');
+      saved.classes.push({ id: cid, name, color: $('newClassColor').value, full: '' });
+    }
+    let added = 0, skipped = 0;
+    const now = Date.now();
+    ui.preview.filter((r) => r.include && r.title.trim()).forEach((r, k) => {
+      let week = currentWeek();
+      if (r.date) { const w = rawWeekOf(parseD(r.date)); if (w < 1 || w > WEEKS) { skipped++; return; } week = w; }
+      const t = { id: uid('my'), created: now + k, title: r.title.trim(), c: cid, type: r.type, week };
+      if (r.date) t.due = r.date;
+      saved.custom.push(t); added++;
+    });
+    persist(); refresh();
+    ui.preview = null; $('pasteBox').value = ''; $('newClassName').value = '';
+    toast(`Added ${added} task${added === 1 ? '' : 's'}` + (skipped ? ` (${skipped} outside the semester were skipped)` : '') + ' ✿');
+    go('#home');
+  }
+
   // ---------- markup helpers ----------
   const color = (t) => (area(t.c) || { color: '#e8368f' }).color;
   const areaName = (t) => (area(t.c) || { name: 'Other' }).name;
@@ -491,8 +550,14 @@
       if (st) { st.done = e.target.checked; const was = g.done100; persist(); renderGoals(); if (goalPct(g) === 100 && !was) { g.done100 = true; persist(); toast('Goal complete! So proud of you ✿'); } }
     } else if (d.achieve) {
       const g = findGoal(d.achieve); if (g) { g.achieved = e.target.checked; persist(); renderGoals(); if (g.achieved) { toast('Goal achieved! ✿'); confetti(document.body); setTimeout(() => document.querySelectorAll('body > .confetti').forEach((x) => x.remove()), 4000); } }
-    }
+    } else if (d.pv != null) {
+      const r = ui.preview[Number(d.pv)];
+      r[d.f] = d.f === 'include' ? e.target.checked : e.target.value || (d.f === 'date' ? null : '');
+      if (d.f === 'title') return;
+      renderPreview();
+    } else if (e.target.id === 'pasteClass') $('newClassBox').hidden = e.target.value !== '__new';
   });
+  document.addEventListener('input', (e) => { const d = e.target.dataset || {}; if (d.pv != null && d.f === 'title') ui.preview[Number(d.pv)].title = e.target.value; });
   document.addEventListener('submit', (e) => {
     const f = e.target.closest('.step-form');
     if (!f) return;
@@ -529,6 +594,8 @@
     $('gTitle').value = ''; $('gDate').value = ''; $('gWhy').value = '';
     renderGoals(); toast('Goal added. You\'ve got this ✿');
   });
+  $('btnParse').addEventListener('click', parsePaste);
+  $('btnImport').addEventListener('click', importPreview);
   $('btnDownload').addEventListener('click', downloadPicture);
   $('celebrateClose').addEventListener('click', () => { $('celebrate').hidden = true; if ($('celebrate').dataset.finished) go('#home'); });
 
