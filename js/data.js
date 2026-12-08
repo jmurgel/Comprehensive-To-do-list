@@ -10,52 +10,52 @@ window.PBP_DATA = {
   {
    "id": "bmis",
    "name": "BMIS 235",
-   "color": "#ff4f9a",
+   "color": "#ff3d8b",
    "full": "Management Information Systems"
   },
   {
    "id": "acct",
    "name": "ACCT 260",
-   "color": "#2bb3a3",
+   "color": "#12b5a5",
    "full": "Principles of Accounting I"
   },
   {
    "id": "mgmt",
    "name": "MGMT 350",
-   "color": "#3fa7d6",
+   "color": "#2f9bff",
    "full": "Human Resource Management"
   },
   {
    "id": "biol",
    "name": "BIOL 104",
-   "color": "#ff8a3d",
+   "color": "#ff7a1a",
    "full": "Human Ecology"
   },
   {
    "id": "lab",
    "name": "BIOL 104L",
-   "color": "#e0a400",
+   "color": "#f2b300",
    "full": "Human Ecology Lab"
   },
   {
    "id": "phil",
    "name": "PHIL 201",
-   "color": "#7cb342",
+   "color": "#3cb54a",
    "full": "Philosophy of Human Nature"
   },
   {
    "id": "club",
    "name": "Activities",
-   "color": "#d6337a",
+   "color": "#ff4d6d",
    "full": "Meetings & clubs"
   }
  ],
  "tasks": [
   {
-   "id": "ff084c0c04",
+   "id": "dd46d90aae",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 1,
    "due": "2026-08-31"
   },
@@ -109,10 +109,10 @@ window.PBP_DATA = {
    "due": "2026-09-02"
   },
   {
-   "id": "1fa6e9cff7",
+   "id": "bf73adc571",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 1,
    "due": "2026-09-02"
   },
@@ -177,10 +177,18 @@ window.PBP_DATA = {
    "notes": "Due Fri 9:05 am."
   },
   {
-   "id": "b61d2b6d61",
+   "id": "21f4ce19d7",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 1,
+   "due": "2026-09-04"
+  },
+  {
+   "id": "53b5cb0ab4",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 2,
    "due": "2026-09-07"
   },
@@ -226,10 +234,10 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
-   "id": "bff8626221",
+   "id": "40eb181a54",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 2,
    "due": "2026-09-09"
   },
@@ -251,6 +259,14 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
+   "id": "4f09151346",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 2,
+   "due": "2026-09-11"
+  },
+  {
    "id": "24c9a73362",
    "c": "acct",
    "type": "assignment",
@@ -268,10 +284,10 @@ window.PBP_DATA = {
    "due": "2026-09-14"
   },
   {
-   "id": "3227b9bf12",
+   "id": "e83cc5860c",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 3,
    "due": "2026-09-14"
   },
@@ -335,10 +351,10 @@ window.PBP_DATA = {
    "notes": "Due Wednesday."
   },
   {
-   "id": "ce4b0b81fc",
+   "id": "76d92baf32",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 3,
    "due": "2026-09-16"
   },
@@ -402,6 +418,14 @@ window.PBP_DATA = {
    "notes": "Due Fri 9:05 am."
   },
   {
+   "id": "d18935a18f",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 3,
+   "due": "2026-09-18"
+  },
+  {
    "id": "fb883bb5b7",
    "c": "acct",
    "type": "assignment",
@@ -419,10 +443,10 @@ window.PBP_DATA = {
    "due": "2026-09-21"
   },
   {
-   "id": "f8b6043037",
+   "id": "b7fe493492",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 4,
    "due": "2026-09-21"
   },
@@ -484,10 +508,10 @@ window.PBP_DATA = {
    "due": "2026-09-23"
   },
   {
-   "id": "5e11cf5bcc",
+   "id": "e9133c539e",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 4,
    "due": "2026-09-23"
   },
@@ -526,6 +550,14 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
+   "id": "4663c515b3",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 4,
+   "due": "2026-09-25"
+  },
+  {
    "id": "42e2c4b5db",
    "c": "acct",
    "type": "assignment",
@@ -543,10 +575,10 @@ window.PBP_DATA = {
    "due": "2026-09-28"
   },
   {
-   "id": "277a9925ba",
+   "id": "dd8804f5be",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 5,
    "due": "2026-09-28"
   },
@@ -610,10 +642,10 @@ window.PBP_DATA = {
    "high": true
   },
   {
-   "id": "10a8fd9652",
+   "id": "8f9c26ad8e",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 5,
    "due": "2026-09-30"
   },
@@ -645,6 +677,14 @@ window.PBP_DATA = {
    "notes": "Due Fri 9:05 am."
   },
   {
+   "id": "22adb0aba0",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 5,
+   "due": "2026-10-02"
+  },
+  {
    "id": "ff0de5b71c",
    "c": "acct",
    "type": "assignment",
@@ -654,10 +694,10 @@ window.PBP_DATA = {
    "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
-   "id": "71f8a53506",
+   "id": "09729c38c9",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 6,
    "due": "2026-10-05"
   },
@@ -738,10 +778,10 @@ window.PBP_DATA = {
    "notes": "Due Wednesday."
   },
   {
-   "id": "a81fdb9bdb",
+   "id": "795328c2af",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 6,
    "due": "2026-10-07"
   },
@@ -772,6 +812,14 @@ window.PBP_DATA = {
    "notes": "Due Fri 9:05 am."
   },
   {
+   "id": "02dcaefa49",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 6,
+   "due": "2026-10-09"
+  },
+  {
    "id": "6b2a30bfa8",
    "c": "acct",
    "type": "reading",
@@ -780,10 +828,10 @@ window.PBP_DATA = {
    "due": "2026-10-12"
   },
   {
-   "id": "2ceb4fe9c0",
+   "id": "2565cfc15f",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 7,
    "due": "2026-10-12"
   },
@@ -821,10 +869,10 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
-   "id": "8301f5013f",
+   "id": "61c971f9a2",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 7,
    "due": "2026-10-14"
   },
@@ -896,6 +944,14 @@ window.PBP_DATA = {
    "notes": "Due Fri 9:05 am."
   },
   {
+   "id": "ebedade444",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 7,
+   "due": "2026-10-16"
+  },
+  {
    "id": "944452b6be",
    "c": "acct",
    "type": "assignment",
@@ -905,10 +961,10 @@ window.PBP_DATA = {
    "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
-   "id": "076b321363",
+   "id": "6e5a388b64",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 8,
    "due": "2026-10-19"
   },
@@ -955,10 +1011,10 @@ window.PBP_DATA = {
    "high": true
   },
   {
-   "id": "2b6775f8b4",
+   "id": "1bf9fd3926",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 8,
    "due": "2026-10-21"
   },
@@ -998,6 +1054,14 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
+   "id": "4be18c2483",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 8,
+   "due": "2026-10-23"
+  },
+  {
    "id": "612a0d011c",
    "c": "acct",
    "type": "reading",
@@ -1006,10 +1070,10 @@ window.PBP_DATA = {
    "due": "2026-10-26"
   },
   {
-   "id": "7e53d7c9aa",
+   "id": "de72321274",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 9,
    "due": "2026-10-26"
   },
@@ -1063,10 +1127,10 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
-   "id": "5930271640",
+   "id": "08e1820a32",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 9,
    "due": "2026-10-28"
   },
@@ -1089,6 +1153,14 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
+   "id": "ae8f898dea",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 9,
+   "due": "2026-10-30"
+  },
+  {
    "id": "2c1e0acbd2",
    "c": "acct",
    "type": "assignment",
@@ -1098,10 +1170,10 @@ window.PBP_DATA = {
    "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
-   "id": "20c5a0df20",
+   "id": "44a07ac759",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 10,
    "due": "2026-11-02"
   },
@@ -1181,10 +1253,10 @@ window.PBP_DATA = {
    "due": "2026-11-04"
   },
   {
-   "id": "400624d90b",
+   "id": "7f13652799",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 10,
    "due": "2026-11-04"
   },
@@ -1270,10 +1342,18 @@ window.PBP_DATA = {
    "notes": "Due Fri 9:05 am."
   },
   {
-   "id": "6689f7aa59",
+   "id": "1d872d9a60",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 10,
+   "due": "2026-11-06"
+  },
+  {
+   "id": "2e389f6b60",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 11,
    "due": "2026-11-09"
   },
@@ -1328,10 +1408,10 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class."
   },
   {
-   "id": "866b7d42f8",
+   "id": "5cb524d5ff",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 11,
    "due": "2026-11-11"
   },
@@ -1388,6 +1468,14 @@ window.PBP_DATA = {
    "notes": "Due Fri 9:05 am."
   },
   {
+   "id": "04258f261d",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 11,
+   "due": "2026-11-13"
+  },
+  {
    "id": "e043b46fe6",
    "c": "acct",
    "type": "assignment",
@@ -1397,10 +1485,10 @@ window.PBP_DATA = {
    "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
-   "id": "ffb2c32e21",
+   "id": "8c4139507c",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 12,
    "due": "2026-11-16"
   },
@@ -1472,10 +1560,10 @@ window.PBP_DATA = {
    "notes": "Due Wednesday."
   },
   {
-   "id": "387f4330ab",
+   "id": "bc163e7426",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 12,
    "due": "2026-11-18"
   },
@@ -1532,6 +1620,14 @@ window.PBP_DATA = {
    "due": "2026-11-20"
   },
   {
+   "id": "1005fb9a07",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 12,
+   "due": "2026-11-20"
+  },
+  {
    "id": "c74bee3b68",
    "c": "acct",
    "type": "assignment",
@@ -1541,10 +1637,10 @@ window.PBP_DATA = {
    "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
-   "id": "2e7a5a95df",
+   "id": "9f04698daf",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 13,
    "due": "2026-11-23"
   },
@@ -1582,18 +1678,26 @@ window.PBP_DATA = {
    "notes": "Short reading quiz at the start of class. Class still meets before Thanksgiving."
   },
   {
-   "id": "6e75b8b647",
+   "id": "b69e6b7d61",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 13,
    "due": "2026-11-25"
   },
   {
-   "id": "a307816ca5",
+   "id": "cb7ebca55a",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 13,
+   "due": "2026-11-27"
+  },
+  {
+   "id": "1509bbe452",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 14,
    "due": "2026-11-30"
   },
@@ -1663,10 +1767,10 @@ window.PBP_DATA = {
    "due": "2026-12-02"
   },
   {
-   "id": "86aeca8581",
+   "id": "07b8f1abf9",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 14,
    "due": "2026-12-02"
   },
@@ -1707,6 +1811,14 @@ window.PBP_DATA = {
    "notes": "Due Fri 9:05 am."
   },
   {
+   "id": "fea71fe79b",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 14,
+   "due": "2026-12-04"
+  },
+  {
    "id": "2188bac1e2",
    "c": "acct",
    "type": "assignment",
@@ -1716,10 +1828,10 @@ window.PBP_DATA = {
    "notes": "Due 11:00 pm. No late homework accepted."
   },
   {
-   "id": "573464d349",
+   "id": "4d21533922",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 15,
    "due": "2026-12-07"
   },
@@ -1808,10 +1920,10 @@ window.PBP_DATA = {
    "notes": "Presentations are Dec 9 and Dec 11. Move this to your day."
   },
   {
-   "id": "7fc2ab0adb",
+   "id": "64ed68fa8b",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 15,
    "due": "2026-12-09"
   },
@@ -1842,6 +1954,14 @@ window.PBP_DATA = {
    "week": 15,
    "due": "2026-12-11",
    "notes": "Due Fri 9:05 am."
+  },
+  {
+   "id": "814b008a34",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 15,
+   "due": "2026-12-11"
   },
   {
    "id": "973df51a11",
@@ -1891,10 +2011,10 @@ window.PBP_DATA = {
    "high": true
   },
   {
-   "id": "cd6bdc57e7",
+   "id": "1171dbefef",
    "c": "club",
    "type": "meeting",
-   "title": "Monday meeting (3:30-5:30)",
+   "title": "JFVP meeting (3:30-5:30)",
    "week": 16,
    "due": "2026-12-14"
   },
@@ -1926,10 +2046,10 @@ window.PBP_DATA = {
    "high": true
   },
   {
-   "id": "7b64207869",
+   "id": "68c5145c6e",
    "c": "club",
    "type": "meeting",
-   "title": "Justice for Fraud Victims (12:30)",
+   "title": "JFVP meeting (12:30-2:30)",
    "week": 16,
    "due": "2026-12-16"
   },
@@ -1960,6 +2080,14 @@ window.PBP_DATA = {
    "due": "2026-12-16",
    "notes": "Section 3 (9:30 class): 1:00-3:00 pm. Section 4 (11:00 class): 3:30-5:30 pm. Review sheet on workbook p. 92.",
    "high": true
+  },
+  {
+   "id": "eb167b5bff",
+   "c": "club",
+   "type": "meeting",
+   "title": "JFVP meeting (12:30-2:30)",
+   "week": 16,
+   "due": "2026-12-18"
   }
  ]
 };

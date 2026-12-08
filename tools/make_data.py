@@ -12,13 +12,13 @@ WEEKS = 16                 # week 16 = finals week, Dec 14-20
 TODAY = date(2026, 12, 8)
 
 COURSES = [
-    ("bmis", "BMIS 235", "#ff4f9a", "Management Information Systems"),
-    ("acct", "ACCT 260", "#2bb3a3", "Principles of Accounting I"),
-    ("mgmt", "MGMT 350", "#3fa7d6", "Human Resource Management"),
-    ("biol", "BIOL 104", "#ff8a3d", "Human Ecology"),
-    ("lab", "BIOL 104L", "#e0a400", "Human Ecology Lab"),
-    ("phil", "PHIL 201", "#7cb342", "Philosophy of Human Nature"),
-    ("club", "Activities", "#d6337a", "Meetings & clubs"),
+    ("bmis", "BMIS 235", "#ff3d8b", "Management Information Systems"),
+    ("acct", "ACCT 260", "#12b5a5", "Principles of Accounting I"),
+    ("mgmt", "MGMT 350", "#2f9bff", "Human Resource Management"),
+    ("biol", "BIOL 104", "#ff7a1a", "Human Ecology"),
+    ("lab", "BIOL 104L", "#f2b300", "Human Ecology Lab"),
+    ("phil", "PHIL 201", "#3cb54a", "Philosophy of Human Nature"),
+    ("club", "Activities", "#ff4d6d", "Meetings & clubs"),
 ]
 
 tasks = []
@@ -233,8 +233,9 @@ for w, t, title, notes in L:
 # ---------------- weekly meetings ----------------
 for w in range(1, WEEKS + 1):
     mon = START + timedelta(days=(w - 1) * 7)
-    add("club", mon, "meeting", "Monday meeting (3:30-5:30)")
-    add("club", mon + timedelta(days=2), "meeting", "Justice for Fraud Victims (12:30)")
+    add("club", mon, "meeting", "JFVP meeting (3:30-5:30)")
+    add("club", mon + timedelta(days=2), "meeting", "JFVP meeting (12:30-2:30)")
+    add("club", mon + timedelta(days=4), "meeting", "JFVP meeting (12:30-2:30)")
 
 # ---------------- build data.js ----------------
 import hashlib

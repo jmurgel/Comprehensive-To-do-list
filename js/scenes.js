@@ -38,8 +38,8 @@
     }
     return frames[frames.length - 1][1];
   }
-  const SKY_TOP = [[0, '#ffb3cc'], [0.18, '#ffc7dc'], [0.45, '#a9d2f5'], [0.65, '#ffbfd3'], [0.78, '#ff8fa8'], [0.9, '#6b2a45'], [1, '#151b36']];
-  const SKY_BOT = [[0, '#ffc6d9'], [0.18, '#ffe9f2'], [0.45, '#fde4f3'], [0.65, '#ffd3e2'], [0.78, '#ff9bb8'], [0.9, '#e07a92'], [1, '#3d2a3c']];
+  const SKY_TOP = [[0, '#ffb3cc'], [0.18, '#ff9ec4'], [0.45, '#5fbfff'], [0.65, '#ffbfd3'], [0.78, '#ff8fa8'], [0.9, '#6b2a45'], [1, '#151b36']];
+  const SKY_BOT = [[0, '#ffc6d9'], [0.18, '#ffe9f2'], [0.45, '#dff3ff'], [0.65, '#ffd3e2'], [0.78, '#ff9bb8'], [0.9, '#e07a92'], [1, '#3d2a3c']];
   const NIGHT = [[0, 0.06], [0.15, 0], [0.62, 0], [0.78, 0.1], [0.9, 0.3], [1, 0.42]];
   const tOf = (i, weeks) => (weeks > 1 ? i / (weeks - 1) : 0.5);
 
@@ -210,7 +210,7 @@
           `<line x1="${f(x - 12 * s)}" y1="${f(y + 15 * s)}" x2="${f(x - 5 * s)}" y2="${f(y + 31 * s)}" stroke="#5a3a22" stroke-width=".8"/>` +
           `<line x1="${f(x + 12 * s)}" y1="${f(y + 15 * s)}" x2="${f(x + 5 * s)}" y2="${f(y + 31 * s)}" stroke="#5a3a22" stroke-width=".8"/>` +
           `<rect x="${f(x - 6 * s)}" y="${f(y + 31 * s)}" width="${f(12 * s)}" height="${f(8 * s)}" fill="#8a5a3b"/></g>`;
-        b += balloon(110, 95, 1.3, '#ff4f9a', '#ffd1e6', 5) + balloon(225, 60, 1, '#7fd1e8', '#ffffff', 6.5) + balloon(310, 135, 0.8, '#ff8fb8', '#fff2a8', 4.5);
+        b += balloon(110, 95, 1.3, '#ff4f9a', '#ffd1e6', 5) + balloon(225, 60, 1, '#7fd1e8', '#ffffff', 6.5) + balloon(310, 135, 0.8, '#ffb000', '#fff2a8', 4.5);
         for (let i = 0; i < 6; i++) { const x = 20 + i * 70 + r() * 20; b += bush(x, gy(x) + 4, 1 + r() * 0.4, '#f7a8c8'); }
         b += flowers(r, gy, 20, 0, 400, ['#ff6fa8', '#ffffff']);
         return { base: b, glow: '' };
@@ -279,7 +279,7 @@
       name: 'Princess Castle',
       draw({ gy, n }) {
         const y = gy(200) - 22;
-        let b = `<ellipse cx="200" cy="${f(gy(200) + 6)}" rx="190" ry="32" fill="#a8dbb4"/>`;
+        let b = `<ellipse cx="200" cy="${f(gy(200) + 6)}" rx="190" ry="32" fill="#86d492"/>`;
         b += `<rect x="130" y="${f(y - 46)}" width="140" height="50" fill="#ffe0ec"/>`;
         for (let x = 130; x < 270; x += 12) b += `<rect x="${x}" y="${f(y - 54)}" width="7" height="9" fill="#ffe0ec"/>`;
         b += `<rect x="176" y="${f(y - 92)}" width="48" height="96" fill="#ffd1e3"/>`;
@@ -302,7 +302,7 @@
       draw({ gy, n }) {
         let b = `<path d="${linePath((x) => gy(x) + 16, 0, 400, 8)}" stroke="#ffd6e7" stroke-width="12" fill="none"/>`;
         let g = '';
-        const homes = [[14, 70, 52, '#ffe0ec', '#ff6fa8'], [104, 60, 66, '#e6f6ff', '#ff7a8a'], [194, 78, 48, '#fff4d6', '#ff8fb8'], [300, 66, 58, '#ffd6e7', '#d6337a']];
+        const homes = [[14, 70, 52, '#ffe0ec', '#ff6fa8'], [104, 60, 66, '#e6f6ff', '#ff7a8a'], [194, 78, 48, '#fff4d6', '#ffb000'], [300, 66, 58, '#d9fbe8', '#12b5a5']];
         for (const [x, w, h, wall, roof] of homes) { const r = house(x, gy(x + w / 2) + 2, w, h, wall, roof, n); b += r.b; g += r.g; }
         for (const lx of [90, 182, 288, 385]) {
           const ly = gy(lx) + 24;
@@ -332,7 +332,7 @@
     {
       name: 'Stargazer Observatory',
       draw({ gy, n }) {
-        let b = `<ellipse cx="230" cy="${f(gy(230) + 8)}" rx="150" ry="24" fill="#a8dbb4"/>`;
+        let b = `<ellipse cx="230" cy="${f(gy(230) + 8)}" rx="150" ry="24" fill="#86d492"/>`;
         const x = 230, y = gy(230) - 12;
         b += `<rect x="${x - 40}" y="${f(y - 40)}" width="80" height="44" fill="#e8e4dc"/><path d="M${x - 44} ${f(y - 40)} A 44 40 0 0 1 ${x + 44} ${f(y - 40)} Z" fill="#ffd6e3"/>`;
         b += `<path d="M${x - 6} ${f(y - 78)} L${x + 6} ${f(y - 78)} L${x + 6} ${f(y - 40)} L${x - 6} ${f(y - 40)} Z" fill="#3a3f52"/>`;
@@ -477,8 +477,8 @@
     }
 
     scene += `<path d="${areaPath(mountY, x0 - 2, x1 + 2, H, 10)}" fill="url(#${id}mnt)"/>`;
-    scene += `<path d="${areaPath(hillY, x0 - 2, x1 + 2, H, 8)}" fill="#a8dbb4"/>`;
-    scene += `<path d="${areaPath(groundY, x0 - 2, x1 + 2, H, 6)}" fill="#bfe8b8"/><path d="${linePath(groundY, x0 - 2, x1 + 2, 6)}" stroke="#a3d99c" stroke-width="2" fill="none"/>`;
+    scene += `<path d="${areaPath(hillY, x0 - 2, x1 + 2, H, 8)}" fill="#7fd08c"/>`;
+    scene += `<path d="${areaPath(groundY, x0 - 2, x1 + 2, H, 6)}" fill="#9fe08f"/><path d="${linePath(groundY, x0 - 2, x1 + 2, 6)}" stroke="#86d27a" stroke-width="2" fill="none"/>`;
 
     let glow = '';
     for (let i = from; i <= to; i++) {

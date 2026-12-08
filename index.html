@@ -1,30 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-font="clean">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Piece by Piece: a pink semester planner where every finished task uncovers part of a picture.">
+  <meta name="description" content="Piece by Piece: a colorful semester planner where every finished task uncovers part of a picture.">
   <title>Piece by Piece · Jordan's Fall 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true">&#9829;</span><span>Piece by Piece</span></a>
-    <div class="overall" title="Everything finished this semester">
-      <div class="bar"><span id="overallBar"></span></div>
-      <span id="overallText"></span>
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true">&#10047;</span><span>Piece by Piece</span></a>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#week-1" data-nav="week" id="navWeeks">Weeks</a>
+      <a href="#schedule" data-nav="schedule">My schedule</a>
+      <a href="#goals" data-nav="goals">Goals</a>
+      <a href="#import" data-nav="import">Add from syllabus</a>
+    </nav>
+    <div class="top-right">
+      <div class="overall" title="Everything finished this semester">
+        <div class="bar"><span id="overallBar"></span></div>
+        <span id="overallText"></span>
+      </div>
+      <div class="style-menu">
+        <button type="button" class="chip-btn" id="btnStyle" aria-expanded="false" aria-controls="stylePanel">Aa Font</button>
+        <div class="style-panel" id="stylePanel" hidden>
+          <p class="style-title">Pick a font</p>
+          <div id="fontChoices"></div>
+        </div>
+      </div>
     </div>
   </header>
-  <nav class="tabs" id="tabs" aria-label="Weeks"></nav>
+  <nav class="weeks" id="weekTabs" aria-label="Weeks"></nav>
 
   <!-- ================= HOME ================= -->
   <main id="homeView" class="page">
     <!-- THE PROBLEM: write these three lines yourself, word for word. -->
-    <section class="card" id="problem">
-      <h2 class="section-label">The problem</h2>
+    <section class="card band-pink" id="problem">
+      <h2 class="label">The problem</h2>
       <div class="lines">
         <div class="line"><b>The problem:</b><p class="fill-in">Write this yourself: what's slow, broken or missing, and for whom?</p></div>
         <div class="line"><b>How I found it:</b><p class="fill-in">Write this yourself: what you noticed, and how you know it's real.</p></div>
@@ -32,16 +48,16 @@
       </div>
     </section>
 
-    <section class="card" id="solution">
-      <h2 class="section-label">The solution</h2>
+    <section class="card band-rainbow" id="solution">
+      <h2 class="label">The solution</h2>
       <div class="hero-row">
         <div>
-          <h1 class="script">The big picture</h1>
+          <h1 class="display">My semester, piece by piece</h1>
           <p class="muted" id="bigSub"></p>
         </div>
         <button type="button" class="btn" id="btnDownload">Save picture</button>
       </div>
-      <p class="how">Every week of my semester hides a picture cut into puzzle pieces. Each task I finish uncovers a piece. When a whole week is done, its picture is complete, and all 16 join into one scene by finals. Tap a week to open it.</p>
+      <p class="how">My syllabi and Canvas schedules are sorted into weeks automatically. Every task I finish, for school or for life, uncovers a puzzle piece of that week's picture. Finish every week and the pieces join into one landscape. Tap a week to open it.</p>
       <div class="pano-scroll" id="panoScroll">
         <div class="pano" id="pano"></div>
         <div class="pano-labels" id="panoLabels"></div>
@@ -49,40 +65,50 @@
       <div class="stats" id="stats"></div>
     </section>
 
-    <div class="grid-2">
-      <section class="card" id="thisWeekCard"></section>
-      <section class="card">
+    <section class="card band-sky today-strip" id="todayCard">
+      <div class="tasks-head"><h2 id="todayTitle">Today's classes</h2><a class="btn ghost small" href="#schedule">Full schedule</a></div>
+      <ol class="today-classes" id="todayClasses"></ol>
+    </section>
+
+    <div class="grid-3">
+      <section class="card band-orange" id="thisWeekCard"></section>
+      <section class="card band-sky">
         <h2>Exams &amp; quizzes coming up</h2>
         <ul class="mini-list" id="upcoming"></ul>
       </section>
+      <section class="card band-green">
+        <h2>Goals I'm aiming for</h2>
+        <ul class="goal-mini" id="goalMini"></ul>
+        <a class="btn ghost small" href="#goals">See all goals</a>
+      </section>
     </div>
 
-    <section class="card catchup" id="catchupCard" hidden>
+    <section class="card band-red" id="catchupCard" hidden>
       <h2>Catch up</h2>
-      <p class="muted small">Unfinished tasks from earlier weeks. Check them off here or open their week.</p>
+      <p class="muted small">Unfinished tasks from earlier weeks. Check them off here, or open their week.</p>
       <ul class="mini-list" id="catchup"></ul>
     </section>
 
     <!-- DID IT WORK?: write these yourself after someone has used it. -->
-    <section class="card" id="did-it-work">
-      <h2 class="section-label">Did it work?</h2>
+    <section class="card band-pink" id="did-it-work">
+      <h2 class="label">Did it work?</h2>
       <div class="lines">
         <div class="line"><b>How it was used, and by whom:</b><p class="fill-in">Write this yourself after testing.</p></div>
         <div class="line"><b>Did it fix the problem? How do you know:</b><p class="fill-in">Write this yourself after testing.</p></div>
         <div class="line"><b>What I changed after testing:</b><p class="fill-in">Write this yourself after testing.</p></div>
       </div>
-      <p class="muted small credit">I designed Piece by Piece and built it with Claude Code. My course schedules come from my Fall 2026 syllabi and Canvas.</p>
+      <p class="muted small credit">I designed Piece by Piece and built it with Claude Code. My Fall 2026 coursework was sorted into weeks from my syllabi and Canvas pages.</p>
     </section>
   </main>
 
   <!-- ================= WEEK ================= -->
   <main id="weekView" class="page week-layout" hidden>
     <div class="col">
-      <section class="card" id="picCard">
+      <section class="card band-rainbow" id="picCard">
         <div class="week-head">
           <button type="button" class="round" id="prevWeek" aria-label="Previous week">&#8249;</button>
           <div class="week-head-text">
-            <h1 class="script" id="weekTitle"></h1>
+            <h1 class="display" id="weekTitle"></h1>
             <p class="muted" id="weekDates"></p>
           </div>
           <button type="button" class="round" id="nextWeek" aria-label="Next week">&#8250;</button>
@@ -94,57 +120,145 @@
         </div>
         <p class="scene-name" id="sceneName"></p>
       </section>
-      <section class="card reflection" id="reflection">
+
+      <section class="card band-pink reflection" id="reflection">
         <h2>Weekly reflection</h2>
-        <p class="muted small">How did this week feel?</p>
-        <div class="faces" id="faces" role="radiogroup" aria-label="Rate this week"></div>
+        <p class="q">How did this week feel?</p>
+        <div class="scale faces" id="faces" role="radiogroup" aria-label="How the week felt"></div>
+        <p class="q">How productive did I feel?</p>
+        <div class="scale bolts" id="bolts" role="radiogroup" aria-label="How productive I felt"></div>
         <label class="field">How the week went
           <textarea id="rWent" rows="3" maxlength="2000" placeholder="What went well? What am I proud of?"></textarea>
         </label>
-        <label class="field">What could have been better
-          <textarea id="rBetter" rows="3" maxlength="2000" placeholder="What would I do differently next week?"></textarea>
+        <label class="field">What could have gone better
+          <textarea id="rBetter" rows="3" maxlength="2000" placeholder="What would I change next week?"></textarea>
         </label>
         <p class="saved muted small" id="rSaved" aria-live="polite"></p>
       </section>
-      <section class="card" id="assessCard">
+
+      <section class="card band-sky" id="assessCard">
         <h2>This week's exams &amp; quizzes</h2>
         <ul class="mini-list" id="weekAssess"></ul>
       </section>
-      <section class="card" id="coursesCard">
-        <h2>By class</h2>
-        <ul class="course-stats" id="weekCourses"></ul>
-      </section>
     </div>
+
     <div class="col">
-      <section class="card" id="tasksCard">
+      <section class="card band-orange" id="tasksCard">
         <div class="tasks-head">
           <h2>To do</h2>
+          <div class="seg" role="group" aria-label="Show">
+            <button type="button" data-show="all" class="on">All</button>
+            <button type="button" data-show="school">School</button>
+            <button type="button" data-show="life">Life</button>
+          </div>
           <label class="check"><input type="checkbox" id="hideDone"> Hide finished</label>
         </div>
         <div id="taskGroups"></div>
-        <details class="add" id="addBox">
-          <summary>+ Add something to this week</summary>
-          <form id="addForm" autocomplete="off">
-            <input id="fTitle" placeholder="e.g. Study for Exam 3" required maxlength="140">
-            <div class="row">
-              <select id="fCourse" aria-label="Class"></select>
-              <select id="fType" aria-label="Type"></select>
-              <input id="fDue" type="date" aria-label="Due date (optional)">
-            </div>
-            <button type="submit" class="btn">Add task</button>
-          </form>
-        </details>
+        <form id="addForm" class="add" autocomplete="off">
+          <p class="add-title">Add a task</p>
+          <input id="fTitle" placeholder="e.g. Study for Exam 3, Call mom, Gym" required maxlength="140">
+          <div class="row">
+            <select id="fCat" aria-label="Class or life area"></select>
+            <select id="fType" aria-label="Type"></select>
+            <input id="fDue" type="date" aria-label="Due date (optional)">
+            <button type="submit" class="btn">Add</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card band-green" id="coursesCard">
+        <h2>This week by area</h2>
+        <ul class="course-stats" id="weekCourses"></ul>
       </section>
     </div>
   </main>
 
-  <footer class="foot"><span>&#9829;</span> <strong>Jordan Murgel</strong> <span>&#9829;</span></footer>
+  <!-- ================= SCHEDULE ================= -->
+  <main id="scheduleView" class="page" hidden>
+    <section class="card band-rainbow">
+      <div class="hero-row">
+        <div>
+          <h1 class="display">My class schedule</h1>
+          <p class="muted">Where I need to be each day this semester. Today is highlighted.</p>
+        </div>
+      </div>
+      <div class="sched-legend" id="schedLegend"></div>
+      <div class="timetable-wrap"><div class="timetable" id="timetable"></div></div>
+    </section>
+    <section class="card band-pink">
+      <h2>Day by day</h2>
+      <div class="sched-days" id="schedDays"></div>
+    </section>
+  </main>
+
+  <!-- ================= GOALS ================= -->
+  <main id="goalsView" class="page" hidden>
+    <section class="card band-rainbow">
+      <h1 class="display">Goals &amp; vision</h1>
+      <p class="muted">Bigger things I'm working toward. These don't build the picture. They're the targets that keep me pointed in the right direction.</p>
+      <form id="goalForm" class="goal-form" autocomplete="off">
+        <input id="gTitle" placeholder="A goal, e.g. Finish the semester with a 3.8" required maxlength="120">
+        <div class="row">
+          <select id="gKind" aria-label="Goal type">
+            <option value="academic">Academic</option>
+            <option value="personal">Personal</option>
+          </select>
+          <input id="gDate" type="date" aria-label="Target date (optional)">
+          <button type="submit" class="btn">Add goal</button>
+        </div>
+        <input id="gWhy" placeholder="Why it matters to me (optional)" maxlength="200">
+      </form>
+    </section>
+    <div class="grid-2">
+      <section class="card band-sky">
+        <h2>Academic goals</h2>
+        <div class="goal-list" id="goalsAcademic"></div>
+      </section>
+      <section class="card band-pink">
+        <h2>Personal goals</h2>
+        <div class="goal-list" id="goalsPersonal"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= IMPORT ================= -->
+  <main id="importView" class="page" hidden>
+    <section class="card band-rainbow">
+      <h1 class="display">Add from a syllabus</h1>
+      <p class="muted">Copy a schedule from a syllabus, Canvas module or calendar and paste it below. Smart paste finds the dates, works out what each line is (reading, quiz, exam, assignment…) and sorts everything into the right week. Check the preview, fix anything it got wrong, then add it.</p>
+      <div class="import-grid">
+        <label class="field">Paste here
+          <textarea id="pasteBox" rows="12" placeholder="Tuesday  Sept. 15   Chapter 1 reading&#10;Thursday Sept. 17   Group Project Part 1 due at end of class&#10;Oct 29  Test 1"></textarea>
+        </label>
+        <div class="import-side">
+          <label class="field">Which class is this for?
+            <select id="pasteClass"></select>
+          </label>
+          <div id="newClassBox" class="new-class" hidden>
+            <label class="field">New class name<input id="newClassName" maxlength="40" placeholder="e.g. SPAN 101"></label>
+            <label class="field">Color<input id="newClassColor" type="color" value="#ff3d8b"></label>
+          </div>
+          <button type="button" class="btn" id="btnParse">Sort it into weeks</button>
+          <p class="muted small">Tip: lines with no date of their own use the date above them, which is how most syllabus tables are laid out.</p>
+        </div>
+      </div>
+    </section>
+    <section class="card band-orange" id="previewCard" hidden>
+      <div class="tasks-head">
+        <h2 id="previewTitle">Preview</h2>
+        <button type="button" class="btn" id="btnImport">Add to my planner</button>
+      </div>
+      <div class="preview-wrap"><table class="preview" id="previewTable"></table></div>
+    </section>
+  </main>
+
+  <footer class="foot"><span class="spark">&#10047;</span> <strong>Jordan Murgel</strong> <span class="spark">&#10047;</span></footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="celebrate" class="celebrate" hidden>
     <div class="celebrate-card">
       <p class="eyebrow" id="celebrateEyebrow"></p>
-      <h2 class="script" id="celebrateTitle"></h2>
+      <h2 class="display" id="celebrateTitle"></h2>
       <div id="celebratePic" class="celebrate-pic"></div>
       <button type="button" class="btn" id="celebrateClose">Yay! Keep going</button>
     </div>
@@ -152,6 +266,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/scenes.js"></script>
+  <script src="js/smartpaste.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
