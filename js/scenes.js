@@ -509,10 +509,10 @@
       const gx = i * W;
       if (rv.mode === 'full') { maskBody += `<rect x="${gx - 0.5}" y="0" width="${W + 1}" height="${H}" fill="#fff"/>`; continue; }
       allFull = false;
-      under += `<rect x="${gx}" y="0" width="${W}" height="${H}" fill="#ffe3ef"/>`;
+      under += `<rect x="${gx}" y="0" width="${W}" height="${H}" fill="#ffe3ef" class="pc-bg"/>`;
       if (rv.mode === 'hidden') {
-        under += `<text x="${gx + W / 2}" y="${H / 2 + 14}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#ffb3d1">&#9829;</text>`;
-        if (rv.label) under += `<text x="${gx + W / 2}" y="${H / 2 + 44}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#d36b9a">${rv.label}</text>`;
+        under += `<text x="${gx + W / 2}" y="${H / 2 + 14}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#ffb3d1" class="pc-heart">&#9829;</text>`;
+        if (rv.label) under += `<text x="${gx + W / 2}" y="${H / 2 + 44}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#d36b9a" class="pc-label">${rv.label}</text>`;
         continue;
       }
       const tr = mulberry32(seed + i * 3);
@@ -521,8 +521,8 @@
           maskBody += `<rect x="${f(c.x - 0.5)}" y="${f(c.y - 0.5)}" width="${f(c.w + 1)}" height="${f(c.h + 1)}" fill="#fff"/>`;
         } else {
           const tone = mix('#fff0f6', '#ffdcea', tr());
-          under += `<rect x="${f(c.x)}" y="${f(c.y)}" width="${f(c.w)}" height="${f(c.h)}" fill="${tone}" stroke="#ffc2da" stroke-width="1.5"/>`;
-          if (c.w > 34 && c.h > 30) under += `<text x="${f(c.x + c.w / 2)}" y="${f(c.y + c.h / 2 + 6)}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="${f(Math.min(22, c.h / 3))}" font-weight="700" fill="#ffb3d1">&#9829;</text>`;
+          under += `<rect x="${f(c.x)}" y="${f(c.y)}" width="${f(c.w)}" height="${f(c.h)}" fill="${tone}" stroke="#ffc2da" stroke-width="1.5" class="pc-tile"/>`;
+          if (c.w > 34 && c.h > 30) under += `<text x="${f(c.x + c.w / 2)}" y="${f(c.y + c.h / 2 + 6)}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="${f(Math.min(22, c.h / 3))}" font-weight="700" fill="#ffb3d1" class="pc-heart">&#9829;</text>`;
           if (rv.labels && rv.labels[c.owner]) over += `<rect x="${f(c.x)}" y="${f(c.y)}" width="${f(c.w)}" height="${f(c.h)}" fill="transparent"><title>${rv.labels[c.owner]}</title></rect>`;
         }
       }
