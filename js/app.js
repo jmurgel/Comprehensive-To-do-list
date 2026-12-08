@@ -125,7 +125,7 @@
     document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === ui.view));
     $('weekTabs').hidden = !(ui.view === 'home' || ui.view === 'week');
     if (!$('weekTabs').hidden) renderWeekTabs();
-    for (const v of ['home', 'week', 'schedule', 'goals', 'import']) $(v + 'View').hidden = ui.view !== v;
+    for (const v of ['home', 'week', 'schedule', 'goals', 'import']) { const el = $(v + 'View'); if (el) el.hidden = ui.view !== v; }
     if (ui.view === 'home') renderHome();
     else if (ui.view === 'schedule') renderSchedule();
     else if (ui.view === 'week') renderWeek();
