@@ -58,10 +58,18 @@
   const currentWeek = () => clampWeek(rawWeekOf(today()));
 
   // ---------- saved state ----------
-  let saved = { done: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [] };
+  const BLANK = () => ({ done: {}, doneAt: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [], removed: {} });
+  let saved = BLANK();
   try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) saved = Object.assign(saved, s); } catch (e) { /* fresh start */ }
   delete saved.font; delete saved.accent; delete saved.theme;
-  const persist = () => localStorage.setItem(STORE, JSON.stringify(saved));
+  const saveLocal = () => localStorage.setItem(STORE, JSON.stringify(saved));
+  const persist = () => { saveLocal(); if (window.PBPSync) window.PBPSync.changed(); };
+  // Swap in progress that came from another tab or device, then redraw.
+  function applyState(next) {
+    Object.keys(saved).forEach((k) => delete saved[k]);
+    Object.assign(saved, BLANK(), next);
+    saveLocal(); refresh(); render();
+  }
   if ((saved.dataVersion || 1) !== (DATA.version || 1)) {
     // Version 3 pre-checks earlier weeks: keep Jordan's own marks for everything else.
     if (saved.dataVersion === 2 && DATA.version === 3) DATA.tasks.forEach((t) => { if (t.done) delete saved.done[t.id]; });
@@ -257,8 +265,8 @@
       `<button type="button" role="radio" aria-checked="${r.mood === f.v}" class="opt ${r.mood === f.v ? 'picked' : ''}" data-mood="${f.v}" title="${f.label}"><span class="big">${f.e}</span><small>${f.label}</small></button>`).join('');
     $('bolts').innerHTML = BOLTS.map((label, k) =>
       `<button type="button" role="radio" aria-checked="${r.prod === k + 1}" class="opt bolt ${r.prod >= k + 1 ? 'lit' : ''} ${r.prod === k + 1 ? 'picked' : ''}" data-prod="${k + 1}" title="${label} productive"><span class="big">⚡</span><small>${label}</small></button>`).join('');
-    $('rWent').value = r.went || '';
-    $('rBetter').value = r.better || '';
+    if (document.activeElement !== $('rWent')) $('rWent').value = r.went || '';
+    if (document.activeElement !== $('rBetter')) $('rBetter').value = r.better || '';
     $('rSaved').textContent = r.updated ? 'Saved ✿' : '';
   }
 
@@ -442,7 +450,7 @@
     const before = TASKS.find((t) => t.id === id);
     if (!before) return;
     const w = before.week, wasComplete = weekDone(w);
-    saved.done[id] = on; persist(); refresh();
+    saved.done[id] = on; saved.doneAt[id] = Date.now(); persist(); refresh();
     if (on) ui.flash = { week: w, id };
     render();
     if (on && !wasComplete && weekDone(w)) celebrate(w);
@@ -501,7 +509,7 @@
   function removeTask(id) {
     const t = TASKS.find((x) => x.id === id);
     if (!t || !confirm(`Remove "${t.title}"?`)) return;
-    if (t.custom) saved.custom = saved.custom.filter((x) => x.id !== id);
+    if (t.custom) { saved.custom = saved.custom.filter((x) => x.id !== id); saved.removed[id] = Date.now(); }
     else saved.hidden.push(id);
     delete saved.done[id];
     persist(); refresh(); render();
@@ -547,9 +555,9 @@
     if (d.toggle) setDone(d.toggle, e.target.checked);
     else if (d.step) {
       const [gid, sid] = d.step.split(':'); const g = findGoal(gid); const st = g && g.steps.find((s) => s.id === sid);
-      if (st) { st.done = e.target.checked; const was = g.done100; persist(); renderGoals(); if (goalPct(g) === 100 && !was) { g.done100 = true; persist(); toast('Goal complete! So proud of you ✿'); } }
+      if (st) { st.done = e.target.checked; g.updated = Date.now(); const was = g.done100; persist(); renderGoals(); if (goalPct(g) === 100 && !was) { g.done100 = true; persist(); toast('Goal complete! So proud of you ✿'); } }
     } else if (d.achieve) {
-      const g = findGoal(d.achieve); if (g) { g.achieved = e.target.checked; persist(); renderGoals(); if (g.achieved) { toast('Goal achieved! ✿'); confetti(document.body); setTimeout(() => document.querySelectorAll('body > .confetti').forEach((x) => x.remove()), 4000); } }
+      const g = findGoal(d.achieve); if (g) { g.achieved = e.target.checked; g.updated = Date.now(); persist(); renderGoals(); if (g.achieved) { toast('Goal achieved! ✿'); confetti(document.body); setTimeout(() => document.querySelectorAll('body > .confetti').forEach((x) => x.remove()), 4000); } }
     } else if (d.pv != null) {
       const r = ui.preview[Number(d.pv)];
       r[d.f] = d.f === 'include' ? e.target.checked : e.target.value || (d.f === 'date' ? null : '');
@@ -564,7 +572,7 @@
     e.preventDefault();
     const inp = f.querySelector('input'), text = inp.value.trim(), g = findGoal(f.dataset.goal);
     if (!text || !g) return;
-    g.steps = g.steps || []; g.steps.push({ id: uid('s'), text, done: false }); persist(); renderGoals();
+    g.steps = g.steps || []; g.steps.push({ id: uid('s'), text, done: false }); g.updated = Date.now(); persist(); renderGoals();
     const again = document.querySelector(`.step-form[data-goal="${g.id}"] input`); if (again) again.focus();
   });
   document.addEventListener('click', (e) => {
@@ -575,9 +583,9 @@
     const p = t.closest('[data-prod]'); if (p) { saveReflection({ prod: Number(p.dataset.prod) }); renderReflection(ui.week); }
     const sh = t.closest('[data-show]'); if (sh) { ui.show = sh.dataset.show; render(); }
     const gr = t.closest('[data-goal-remove]');
-    if (gr && confirm('Delete this goal?')) { saved.goals = saved.goals.filter((g) => g.id !== gr.dataset.goalRemove); persist(); renderGoals(); }
+    if (gr && confirm('Delete this goal?')) { saved.goals = saved.goals.filter((g) => g.id !== gr.dataset.goalRemove); saved.removed[gr.dataset.goalRemove] = Date.now(); persist(); renderGoals(); }
     const sr = t.closest('[data-step-remove]');
-    if (sr) { const [gid, sid] = sr.dataset.stepRemove.split(':'); const g = findGoal(gid); if (g) { g.steps = g.steps.filter((s) => s.id !== sid); persist(); renderGoals(); } }
+    if (sr) { const [gid, sid] = sr.dataset.stepRemove.split(':'); const g = findGoal(gid); if (g) { g.steps = g.steps.filter((s) => s.id !== sid); g.updated = Date.now(); persist(); renderGoals(); } }
   });
   $('rWent').addEventListener('input', (e) => { clearTimeout(reflTimer); $('rSaved').textContent = 'Saving…'; reflTimer = setTimeout(() => saveReflection({ went: e.target.value }), 400); });
   $('rBetter').addEventListener('input', (e) => { clearTimeout(reflTimer); $('rSaved').textContent = 'Saving…'; reflTimer = setTimeout(() => saveReflection({ better: e.target.value }), 400); });
@@ -605,10 +613,47 @@
     try {
       const fresh = JSON.parse(e.newValue);
       Object.keys(saved).forEach((k) => delete saved[k]);
-      Object.assign(saved, { done: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [] }, fresh);
+      Object.assign(saved, BLANK(), fresh);
       refresh(); render();
     } catch (err) { /* ignore a bad write */ }
   });
+
+  // ---------- sync between devices ----------
+  const SYNC_LABEL = { signedOut: 'Sync', syncing: 'Syncing…', synced: 'Synced', offline: 'Offline', error: 'Sync problem' };
+  function showSync(stateName, detail) {
+    const P = window.PBPSync;
+    const on = P && P.isReady();
+    $('btnSync').hidden = !on;
+    if (!on) return;
+    $('btnSync').dataset.state = stateName;
+    $('syncLabel').textContent = SYNC_LABEL[stateName] || 'Sync';
+    const signedIn = stateName !== 'signedOut';
+    $('syncOut').hidden = signedIn; $('syncIn').hidden = !signedIn;
+    $('syncWho').textContent = P.email();
+    $('syncState').textContent = stateName === 'synced' ? 'Everything is saved online.' : stateName === 'syncing' ? 'Saving…'
+      : stateName === 'offline' ? 'You\'re offline. Changes are saved here and will sync when you\'re back online.'
+      : stateName === 'error' ? 'Couldn\'t reach the sync service' + (detail ? ' (' + detail + ')' : '') + '. Changes are still saved here.' : '';
+  }
+  const openSync = () => { $('syncMsg').textContent = ''; $('syncDialog').hidden = false; };
+  const closeSync = () => { $('syncDialog').hidden = true; };
+  async function doAuth(kind) {
+    const email = $('syncEmail').value.trim(), pass = $('syncPass').value;
+    if (!email || pass.length < 6) { $('syncMsg').textContent = 'Enter your email and a password of at least 6 characters.'; return; }
+    $('syncMsg').textContent = kind === 'up' ? 'Creating your account…' : 'Signing in…';
+    try {
+      await (kind === 'up' ? window.PBPSync.signUp(email, pass) : window.PBPSync.signIn(email, pass));
+      $('syncPass').value = ''; $('syncMsg').textContent = '';
+      closeSync(); toast('Synced! Sign in on your other devices too ✿');
+    } catch (err) { $('syncMsg').textContent = (err && err.message) || 'Something went wrong. Try again.'; }
+  }
+  $('btnSync').addEventListener('click', openSync);
+  $('syncClose').addEventListener('click', closeSync);
+  $('syncDialog').addEventListener('click', (e) => { if (e.target === $('syncDialog')) closeSync(); });
+  $('syncForm').addEventListener('submit', (e) => { e.preventDefault(); doAuth('in'); });
+  $('syncSignUp').addEventListener('click', () => doAuth('up'));
+  $('syncNowBtn').addEventListener('click', () => window.PBPSync.syncNow());
+  $('syncSignOut').addEventListener('click', async () => { await window.PBPSync.signOut(); toast('Signed out. Your progress stays on this device.'); });
+  if (window.PBPSync) window.PBPSync.init({ getState: () => JSON.parse(JSON.stringify(saved)), setState: applyState, onStatus: showSync });
 
   readHash();
   render();

@@ -9,3 +9,6 @@
   Edit the schedules in `tools/make_data.py`, then regenerate.
 - The three "The problem" lines and the "Did it work?" answers on the home page are
   Jordan's own words. Never write or rewrite them; only paste in text Jordan provides.
+- Sync between devices uses Supabase: settings in `js/sync-config.js` (project URL and the public
+  anon key only, never the service_role key), table setup in `tools/supabase.sql`, logic in `js/sync.js`.
+  Any new kind of saved data needs a merge rule in `js/sync.js` and a change stamp in `js/app.js`.

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261208d">
+  <link rel="stylesheet" href="css/styles.css?v=20261208e">
 </head>
 <body>
   <header class="top">
@@ -25,6 +25,7 @@
         <div class="bar"><span id="overallBar"></span></div>
         <span id="overallText"></span>
       </div>
+      <button type="button" class="sync-btn" id="btnSync" hidden><span class="sync-dot" aria-hidden="true"></span><span id="syncLabel">Sync</span></button>
     </div>
   </header>
   <nav class="weeks" id="weekTabs" aria-label="Weeks"></nav>
@@ -234,6 +235,33 @@
 
   <footer class="foot"><span class="spark">&#10047;</span> <strong>Jordan Murgel</strong> <span class="spark">&#10047;</span></footer>
 
+  <div id="syncDialog" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+      <button type="button" class="remove modal-x" id="syncClose" aria-label="Close">&times;</button>
+      <h2 id="syncTitle">Sync my planner</h2>
+      <div id="syncOut">
+        <p class="muted small">Sign in on each phone, tablet or computer you use. Your check-marks, tasks, reflections and goals will stay the same everywhere.</p>
+        <form id="syncForm" autocomplete="on">
+          <label class="field">Email<input id="syncEmail" type="email" autocomplete="username" required></label>
+          <label class="field">Password<input id="syncPass" type="password" autocomplete="current-password" minlength="6" required></label>
+          <div class="row">
+            <button type="submit" class="btn" id="syncSignIn">Sign in</button>
+            <button type="button" class="btn ghost" id="syncSignUp">Create account</button>
+          </div>
+        </form>
+      </div>
+      <div id="syncIn" hidden>
+        <p>Signed in as <b id="syncWho"></b></p>
+        <p class="muted small" id="syncState"></p>
+        <div class="row">
+          <button type="button" class="btn" id="syncNowBtn">Sync now</button>
+          <button type="button" class="btn ghost" id="syncSignOut">Sign out</button>
+        </div>
+      </div>
+      <p class="sync-msg small" id="syncMsg" aria-live="polite"></p>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="celebrate" class="celebrate" hidden>
     <div class="celebrate-card">
@@ -244,9 +272,12 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=20261208d"></script>
-  <script src="js/scenes.js?v=20261208d"></script>
-  <script src="js/smartpaste.js?v=20261208d"></script>
-  <script src="js/app.js?v=20261208d"></script>
+  <script src="js/data.js?v=20261208e"></script>
+  <script src="js/scenes.js?v=20261208e"></script>
+  <script src="js/smartpaste.js?v=20261208e"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/sync-config.js?v=20261208e"></script>
+  <script src="js/sync.js?v=20261208e"></script>
+  <script src="js/app.js?v=20261208e"></script>
 </body>
 </html>
