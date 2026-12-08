@@ -599,6 +599,17 @@
   $('btnDownload').addEventListener('click', downloadPicture);
   $('celebrateClose').addEventListener('click', () => { $('celebrate').hidden = true; if ($('celebrate').dataset.finished) go('#home'); });
 
+  // Keep every open tab in step: when another tab saves, reload what it saved and redraw.
+  window.addEventListener('storage', (e) => {
+    if (e.key !== STORE || !e.newValue) return;
+    try {
+      const fresh = JSON.parse(e.newValue);
+      Object.keys(saved).forEach((k) => delete saved[k]);
+      Object.assign(saved, { done: {}, custom: [], hidden: [], reflections: {}, goals: [], classes: [] }, fresh);
+      refresh(); render();
+    } catch (err) { /* ignore a bad write */ }
+  });
+
   readHash();
   render();
 })();
