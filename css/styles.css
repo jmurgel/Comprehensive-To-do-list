@@ -147,14 +147,17 @@ input[type=color] { width: 52px; height: 40px; border: 2px solid var(--line); bo
 .stat span { font-size: .82rem; color: var(--muted); }
 
 /* ---------- panorama ---------- */
-.pano-scroll { overflow-x: auto; border-radius: 18px; background: var(--pink-pale); padding-bottom: 6px; scrollbar-width: thin; }
-.pano svg { display: block; width: 100%; height: auto; border-radius: 18px 18px 0 0; }
+.pano-rows { display: flex; flex-direction: column; gap: 10px; }
+.pano-row { border-radius: 16px; overflow: hidden; background: var(--pink-pale); }
+.pano-row svg { display: block; width: 100%; height: auto; }
 .pano-labels { display: flex; }
 .pano-labels a { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; padding: 6px 4px; text-decoration: none; color: var(--ink); font-size: .8rem; border-right: 1px dashed var(--line); }
 .pano-labels a:last-child { border-right: 0; }
 .pano-labels a span { color: var(--muted); font-size: .74rem; }
 .pano-labels a.complete b { color: var(--green); }
 .pano-labels .mood { font-size: 1rem; }
+.pano-labels a.now b { color: var(--orange); }
+.pano-labels a:hover { background: var(--pink-soft); }
 .tw-pic svg { display: block; width: 100%; height: auto; border-radius: 14px; }
 
 /* ---------- today strip & schedule ---------- */

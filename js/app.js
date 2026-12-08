@@ -149,18 +149,19 @@
     if (act) nav.scrollTo({ left: Math.max(0, act.offsetLeft - nav.clientWidth / 2 + act.clientWidth / 2) });
   }
 
-  const WEEK_PX = 300;
+  const PER_ROW = 4; // the semester picture is shown as rows of 4 weeks, so all of it fits on screen
   function renderHome() {
-    $('pano').innerHTML = S.render({ weeks: WEEKS, from: 0, to: WEEKS - 1, reveal: (i) => revealFor(i, false), seed: SEED, ariaLabel: 'The whole semester picture' });
-    $('pano').style.width = $('panoLabels').style.width = (WEEKS * WEEK_PX) + 'px';
-    let labels = '';
-    for (let w = 1; w <= WEEKS; w++) {
-      const r = saved.reflections[w];
-      labels += `<a href="#week-${w}" class="${weekDone(w) ? 'complete' : ''}"><b>Week ${w}</b><span>${weekDone(w) ? esc(S.themeName(w - 1, WEEKS)) : fmtShort(weekStart(w))}</span>${r && r.mood ? `<span class="mood">${FACES[r.mood - 1].e}</span>` : ''}</a>`;
+    let rows = '';
+    for (let from = 0; from < WEEKS; from += PER_ROW) {
+      const to = Math.min(WEEKS, from + PER_ROW) - 1;
+      let labels = '';
+      for (let w = from + 1; w <= to + 1; w++) {
+        const r = saved.reflections[w];
+        labels += `<a href="#week-${w}" class="${weekDone(w) ? 'complete' : ''} ${w === rawWeekOf(today()) ? 'now' : ''}"><b>Week ${w}</b><span>${weekDone(w) ? esc(S.themeName(w - 1, WEEKS)) : fmtShort(weekStart(w))}</span>${r && r.mood ? `<span class="mood">${FACES[r.mood - 1].e}</span>` : ''}</a>`;
+      }
+      rows += `<div class="pano-row">${S.render({ weeks: WEEKS, from, to, reveal: (i) => revealFor(i, false), seed: SEED, ariaLabel: `Weeks ${from + 1} to ${to + 1} of the semester picture` })}<div class="pano-labels">${labels}</div></div>`;
     }
-    $('panoLabels').innerHTML = labels;
-    const sc = $('panoScroll');
-    sc.scrollLeft = Math.max(0, (currentWeek() - 1) * WEEK_PX - sc.clientWidth / 2 + WEEK_PX / 2);
+    $('pano').innerHTML = rows;
 
     const total = TASKS.length, done = TASKS.filter((t) => t.done).length;
     const as = TASKS.filter(isAssess), asDone = as.filter((t) => t.done).length;
