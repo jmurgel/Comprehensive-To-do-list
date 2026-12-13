@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation · Piece by Piece · Jordan Murgel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* One-slide hub for the BMIS 235 final: name on top, the problem on the left,
+   two cards on the right (The solution, Takeaways). Same blush, rose and berry look as the site. */
+:root { --rose: #b5577a; --berry: #8c3557; --gold: #b8956a; --ink: #33242c; --muted: #84717a; --line: #eadfe0; --pale: #fbf3f2; --cream: #fdfaf8; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; }
+body { background: linear-gradient(160deg, #f3e3e6, #e9d3d9); font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); overflow: hidden; }
+.deck { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.slide { display: none; width: min(100vw, 100vh * 16 / 9); height: min(100vw * 9 / 16, 100vh); background: var(--cream); padding: 5% 6%; font-size: min(1.9vw, 100vh * .034); position: relative; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(140, 53, 87, .45); }
+.slide::before { content: ''; position: absolute; inset: 0 0 auto 0; height: .45em; background: linear-gradient(90deg, #e3b7c2, var(--rose) 50%, var(--gold)); }
+.slide.on { display: flex; flex-direction: column; }
+.who { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; border-bottom: 1px solid var(--line); padding-bottom: .7em; }
+.who h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 2.8em; line-height: 1; margin: 0; color: var(--berry); }
+.who span { color: var(--muted); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: .8em; white-space: nowrap; }
+.body { flex: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.4em; align-items: center; padding-top: 1.2em; }
+.ps { display: grid; gap: 1.1em; }
+.ps div { border-left: .22em solid var(--rose); padding: .15em 0 .15em 1em; }
+.ps b { display: block; font-size: .78em; color: var(--berry); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.ps p { margin: .25em 0 0; font-size: 1.12em; line-height: 1.4; }
+.ph { color: var(--muted); font-style: italic; }
+.cards { display: grid; gap: 1.1em; }
+.card { display: block; text-decoration: none; color: #fff; background: var(--berry); border-radius: .8em; padding: 1.3em 1.4em; border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; box-shadow: 0 14px 30px -18px rgba(140, 53, 87, .9); transition: transform .12s; }
+.card.alt { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: 0 14px 30px -22px rgba(140, 53, 87, .6); }
+.card:hover { transform: translateY(-2px); }
+.card:focus-visible { outline: .18em solid var(--gold); outline-offset: .2em; }
+.card small { display: block; font-size: .72em; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.card.alt small { color: var(--rose); opacity: 1; }
+.card strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 2em; line-height: 1.1; margin: .2em 0; }
+.card.alt strong { color: var(--berry); }
+.card span { font-size: .92em; opacity: .9; }
+.card.alt span { color: var(--muted); opacity: 1; }
+.tk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1em; flex: 1; align-content: start; padding-top: 1.4em; }
+.tk div { background: var(--pale); border: 1px solid var(--line); border-radius: .8em; padding: 1.2em; }
+.tk b { display: block; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 1.3em; line-height: 1.2; margin-bottom: .5em; color: var(--berry); }
+.tk p { margin: 0; line-height: 1.4; }
+.back { align-self: flex-start; margin-top: 1em; font: 600 .95em 'DM Sans', system-ui, sans-serif; background: var(--berry); color: #fff; border: 0; border-radius: 999px; padding: .65em 1.3em; cursor: pointer; }
+.foot { position: absolute; right: 6%; bottom: 3%; font-size: .75em; color: var(--muted); }
+.foot a { color: var(--muted); }
+/* Phones held upright: let the slide scroll instead of squeezing it. */
+@media (max-width: 700px) and (orientation: portrait) {
+  body { overflow: auto; }
+  .deck { position: static; display: block; }
+  .slide { width: 100%; height: auto; min-height: 100vh; font-size: 15px; padding: 28px 20px 40px; box-shadow: none; }
+  .who { flex-direction: column; gap: .4em; }
+  .who h1 { font-size: 2.1em; }
+  .body { grid-template-columns: 1fr; gap: 1.6em; }
+  .tk { grid-template-columns: 1fr; }
+  .foot { position: static; margin-top: 1.5em; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide on" id="home">
+  <div class="who"><h1>Jordan Murgel</h1><span>BMIS 235 · Final Project</span></div>
+  <div class="body">
+    <div class="ps">
+      <div><b>The problem</b><p>Going through every syllabus and Canvas page to create a to-do list is time-consuming for me and certainly for other students. Amongst this, the to-do lists I do make are simple and aren’t highly motivating.</p></div>
+      <div><b>How I found it</b><p>I realized my problem when I began adding new assignments to my to-do list for the week.</p></div>
+      <div><b>What “fixed” looks like</b><p>I know the tool works if it’s organized, visually appealing, and motivating.</p></div>
+    </div>
+    <div class="cards">
+      <a class="card" href="index.html#home"><small>The solution</small><strong>Piece by Piece →</strong><span>Opens my live planner. Every finished task uncovers part of the week’s picture.</span></a>
+      <a class="card alt" href="#takeaways" data-go="takeaways"><small>What I learned</small><strong>Takeaways →</strong><span>What this made me think, my biggest lesson, and the hardest part.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="takeaways">
+  <div class="who"><h1>Takeaways</h1><span>Jordan Murgel</span></div>
+  <!-- Jordan writes these three, word for word. -->
+  <div class="tk">
+    <div><b>What did this make me think?</b><p class="ph">Your own words go here.</p></div>
+    <div><b>The biggest lesson</b><p class="ph">Your own words go here.</p></div>
+    <div><b>The hardest part, and how I got through it</b><p class="ph">Your own words go here.</p></div>
+  </div>
+  <button class="back" type="button" data-go="home">← Back</button>
+</section>
+
+</div>
+<script>
+{
+  const go = (id) => { document.querySelectorAll('.slide').forEach((s) => s.classList.toggle('on', s.id === id)); try { history.replaceState(null, '', '#' + id); } catch (e) {} };
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); go(b.dataset.go); }));
+  const h = location.hash.slice(1); if (['home', 'takeaways'].includes(h)) go(h);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') go('home'); });
+}
+</script>
+</body>
+</html>
