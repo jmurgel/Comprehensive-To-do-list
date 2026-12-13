@@ -12,11 +12,11 @@
   const SEED = 260235;
   const TYPES = { assignment: 'Assignment', exam: 'Exam', quiz: 'Quiz', project: 'Project', reading: 'Reading', study: 'Study', meeting: 'Meeting', errand: 'To-do', other: 'Other' };
   const LIFE = [
-    { id: 'life-personal', name: 'Personal', color: '#e8368f', full: 'Life' },
-    { id: 'life-health', name: 'Health & fitness', color: '#22c55e', full: 'Life' },
-    { id: 'life-work', name: 'Work & money', color: '#0ea5e9', full: 'Life' },
-    { id: 'life-people', name: 'Friends & family', color: '#ff7849', full: 'Life' },
-    { id: 'life-errands', name: 'Errands & home', color: '#eab308', full: 'Life' },
+    { id: 'life-personal', name: 'Personal', color: '#c46b8a', full: 'Life' },
+    { id: 'life-health', name: 'Health & fitness', color: '#7aa38c', full: 'Life' },
+    { id: 'life-work', name: 'Work & money', color: '#6a8fb0', full: 'Life' },
+    { id: 'life-people', name: 'Friends & family', color: '#cf8c6e', full: 'Life' },
+    { id: 'life-errands', name: 'Errands & home', color: '#c4a35a', full: 'Life' },
   ];
   const FACES = [
     { v: 1, e: '😣', label: 'Rough' }, { v: 2, e: '😕', label: 'Meh' }, { v: 3, e: '😐', label: 'Okay' },
@@ -33,7 +33,7 @@
     { name: 'Human Ecology Lab', short: 'BIOL 104L', c: 'lab', days: [1], start: '12:35', end: '15:05' },
     { name: 'JFVP meeting', short: 'Justice for Fraud Victims', c: 'club', days: [5], start: '12:30', end: '14:30', meeting: true },
     { name: 'JFVP meeting', short: 'Justice for Fraud Victims', c: 'club', days: [1], start: '15:30', end: '17:30', meeting: true },
-    { name: 'Justice for Fraud Victims class', short: 'JFVP', c: 'jfvp', color: '#d6246e', days: [2, 4], start: '17:05', end: '18:20' },
+    { name: 'Justice for Fraud Victims class', short: 'JFVP', c: 'jfvp', color: '#9c3d62', days: [2, 4], start: '17:05', end: '18:20' },
   ];
   const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const $ = (id) => document.getElementById(id);
@@ -179,8 +179,8 @@
     for (let w = 1; w <= WEEKS; w++) if (weekDone(w)) full++;
     $('bigSub').textContent = `${DATA.semester.name} · ${full} of ${WEEKS} pictures complete`;
     const stat = (v, of, label, color) => `<div class="stat" style="--c:${color}"><b>${v}${of != null ? `<small> / ${of}</small>` : ''}</b><span>${label}</span></div>`;
-    $('stats').innerHTML = stat(done, total, 'tasks finished', '#ff3d8b') + stat(full, WEEKS, 'weeks complete', '#ff7a1a') +
-      stat(asDone, as.length, 'exams & quizzes done', '#2f9bff') + stat(total ? Math.round(100 * done / total) + '%' : '0%', null, 'of the picture uncovered', '#22c55e');
+    $('stats').innerHTML = stat(done, total, 'tasks finished', '#b5577a') + stat(full, WEEKS, 'weeks complete', '#b8956a') +
+      stat(asDone, as.length, 'exams & quizzes done', '#6d89ad') + stat(total ? Math.round(100 * done / total) + '%' : '0%', null, 'of the picture uncovered', '#6f9a83');
 
     renderToday();
 
@@ -276,7 +276,7 @@
     const [h, m] = hhmm.split(':').map(Number);
     return `${h % 12 || 12}:${String(m).padStart(2, '0')}${h < 12 ? 'am' : 'pm'}`;
   }
-  const slotColor = (x) => x.color || (area(x.c) || { color: '#e8368f' }).color;
+  const slotColor = (x) => x.color || (area(x.c) || { color: '#b5577a' }).color;
   const classesOn = (day) => SCHEDULE.filter((x) => x.days.includes(day)).sort((a, b) => mins(a.start) - mins(b.start));
   function nowMins() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
 
@@ -325,12 +325,12 @@
   }
   function ring(p, c) {
     const r = 26, C = 2 * Math.PI * r;
-    return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" stroke="#ffe0ec" stroke-width="8" fill="none"/>` +
+    return `<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" stroke="#f3e6e9" stroke-width="8" fill="none"/>` +
       `<circle cx="32" cy="32" r="${r}" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${(C * p / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/>` +
       `<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${p}%</text></svg>`;
   }
   function goalCard(g) {
-    const p = goalPct(g), c = g.kind === 'academic' ? '#2f9bff' : '#e8368f';
+    const p = goalPct(g), c = g.kind === 'academic' ? '#6d89ad' : '#b5577a';
     let when = '';
     if (g.date) {
       const diff = daysBetween(today(), parseD(g.date));
@@ -408,7 +408,7 @@
   }
 
   // ---------- markup helpers ----------
-  const color = (t) => (area(t.c) || { color: '#e8368f' }).color;
+  const color = (t) => (area(t.c) || { color: '#b5577a' }).color;
   const areaName = (t) => (area(t.c) || { name: 'Other' }).name;
   function pills(t) {
     return (t.type === 'exam' ? '<span class="pill exam">Exam</span>' : t.type === 'quiz' ? '<span class="pill quiz">Quiz</span>' : '') + (t.high && t.type !== 'exam' ? '<span class="pill high">Big</span>' : '');
@@ -475,7 +475,7 @@
       s.className = 'confetti';
       s.textContent = ['✿', '★', '♥', '●'][k % 4];
       s.style.left = Math.random() * 100 + 'vw';
-      s.style.color = ['#ff3d8b', '#ff7a1a', '#ffc400', '#22c55e', '#2f9bff', '#ff7aa8'][k % 6];
+      s.style.color = ['#b5577a', '#e3b7c2', '#c9a45c', '#8c3557', '#f2d7dd', '#b8956a'][k % 6];
       s.style.fontSize = 14 + Math.random() * 18 + 'px';
       s.style.animationDelay = Math.random() * 0.7 + 's';
       s.style.animationDuration = 2 + Math.random() * 1.6 + 's';

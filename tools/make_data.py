@@ -14,13 +14,13 @@ TODAY = date(2026, 12, 8)
 DONE_BEFORE_WEEK = 15
 
 COURSES = [
-    ("bmis", "BMIS 235", "#ff3d8b", "Management Information Systems"),
-    ("acct", "ACCT 260", "#12b5a5", "Principles of Accounting I"),
-    ("mgmt", "MGMT 350", "#2f9bff", "Human Resource Management"),
-    ("biol", "BIOL 104", "#ff7a1a", "Human Ecology"),
-    ("lab", "BIOL 104L", "#f2b300", "Human Ecology Lab"),
-    ("phil", "PHIL 201", "#3cb54a", "Philosophy of Human Nature"),
-    ("club", "Activities", "#ff4d6d", "Meetings & clubs"),
+    ("bmis", "BMIS 235", "#b5577a", "Management Information Systems"),
+    ("acct", "ACCT 260", "#5f9a92", "Principles of Accounting I"),
+    ("mgmt", "MGMT 350", "#6d89ad", "Human Resource Management"),
+    ("biol", "BIOL 104", "#c98a6b", "Human Ecology"),
+    ("lab", "BIOL 104L", "#c4a35a", "Human Ecology Lab"),
+    ("phil", "PHIL 201", "#7f9a68", "Philosophy of Human Nature"),
+    ("club", "Activities", "#a3506f", "Meetings & clubs"),
 ]
 
 tasks = []

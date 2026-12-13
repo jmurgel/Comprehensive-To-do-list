@@ -10,43 +10,43 @@ window.PBP_DATA = {
   {
    "id": "bmis",
    "name": "BMIS 235",
-   "color": "#ff3d8b",
+   "color": "#b5577a",
    "full": "Management Information Systems"
   },
   {
    "id": "acct",
    "name": "ACCT 260",
-   "color": "#12b5a5",
+   "color": "#5f9a92",
    "full": "Principles of Accounting I"
   },
   {
    "id": "mgmt",
    "name": "MGMT 350",
-   "color": "#2f9bff",
+   "color": "#6d89ad",
    "full": "Human Resource Management"
   },
   {
    "id": "biol",
    "name": "BIOL 104",
-   "color": "#ff7a1a",
+   "color": "#c98a6b",
    "full": "Human Ecology"
   },
   {
    "id": "lab",
    "name": "BIOL 104L",
-   "color": "#f2b300",
+   "color": "#c4a35a",
    "full": "Human Ecology Lab"
   },
   {
    "id": "phil",
    "name": "PHIL 201",
-   "color": "#3cb54a",
+   "color": "#7f9a68",
    "full": "Philosophy of Human Nature"
   },
   {
    "id": "club",
    "name": "Activities",
-   "color": "#ff4d6d",
+   "color": "#a3506f",
    "full": "Meetings & clubs"
   }
  ],
